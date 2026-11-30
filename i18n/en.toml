@@ -1,0 +1,77 @@
+[nav_toggle]
+other = "Toggle navigation menu"
+
+[theme_toggle]
+other = "Toggle dark/light theme"
+
+[lang_switch]
+other = "Switch language"
+
+[skip_to_content]
+other = "Skip to main content"
+
+[export_pdf]
+other = "Export PDF / Print"
+
+[track_platform]
+other = "Platform / Cloud / DevOps"
+
+[track_sre]
+other = "SRE / Reliability"
+
+[filter_all]
+other = "All"
+
+[repo_link]
+other = "Repository"
+
+[demo_link]
+other = "Details / Demo"
+
+[copy_email]
+other = "Copy email"
+
+[email_copied]
+other = "Email copied!"
+
+[copy_error]
+other = "Could not copy automatically. Use: contact@lazarovbonifacio.com"
+
+[footer_rights]
+other = "All rights reserved."
+
+[built_with]
+other = "Static site built with Hugo & Tailwind CSS."
+
+[challenge_label]
+other = "Challenge"
+
+[architecture_label]
+other = "Architecture"
+
+[impact_label]
+other = "Impact"
+
+[summary_heading]
+other = "Executive Summary"
+
+[skills_heading]
+other = "Technical Skills"
+
+[experience_heading]
+other = "Professional Experience"
+
+[career_break_heading]
+other = "Career Transition"
+
+[projects_heading]
+other = "Featured Projects"
+
+[education_heading]
+other = "Education"
+
+[certifications_heading]
+other = "Certifications"
+
+[open_channel]
+other = "Open channel"

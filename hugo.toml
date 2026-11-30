@@ -1,0 +1,75 @@
+baseURL = "https://lazarovbonifacio.com/"
+enableRobotsTXT = true
+defaultContentLanguage = "pt"
+defaultContentLanguageInSubdir = true
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = false
+
+[minify]
+  disableXML = true
+  minifyOutput = true
+
+[params]
+  author = "Lázaro V. Bonifácio"
+  email = "contact@lazarovbonifacio.com"
+  phone = "+55 84 98813-5261"
+  website = "lazarovbonifacio.com"
+  linkedin = "https://www.linkedin.com/in/lazarovbonifacio/"
+  github = "https://github.com/lazarovbonifacio"
+  whatsapp = "https://wa.me/5584988135261"
+
+[languages]
+  [languages.pt]
+    contentDir = "content/pt"
+    languageName = "Português"
+    languageCode = "pt-BR"
+    weight = 1
+    title = "Lázaro V. Bonifácio | Engenheiro de Plataforma, Cloud, DevOps & SRE Sênior"
+    [languages.pt.params]
+      description = "Engenheiro de Plataforma, Cloud, DevOps e SRE Sênior especialista em Kubernetes (EKS), AWS multi-account, Terraform/Terragrunt, GitOps (ArgoCD), Observabilidade (LGTM/OTel), FinOps e ferramentas em Go."
+      location = "Natal, RN, Brasil (Remoto / Híbrido)"
+    [[languages.pt.menus.main]]
+      name = "Início"
+      url = "/pt/"
+      weight = 1
+    [[languages.pt.menus.main]]
+      name = "Portfólio"
+      url = "/pt/portfolio/"
+      weight = 2
+    [[languages.pt.menus.main]]
+      name = "Currículo"
+      url = "/pt/curriculo/"
+      weight = 3
+    [[languages.pt.menus.main]]
+      name = "Contato"
+      url = "/pt/contato/"
+      weight = 4
+
+  [languages.en]
+    contentDir = "content/en"
+    languageName = "English"
+    languageCode = "en-US"
+    weight = 2
+    title = "Lázaro V. Bonifácio | Senior Platform, Cloud, DevOps & SRE Engineer"
+    [languages.en.params]
+      description = "Senior Platform, Cloud, DevOps, and SRE Engineer specializing in Kubernetes (EKS), multi-account AWS architectures, Terraform/Terragrunt, GitOps (ArgoCD), Observability (LGTM/OTel), FinOps, and custom Go tooling."
+      location = "Natal, Brazil (Remote — US / Global)"
+    [[languages.en.menus.main]]
+      name = "Home"
+      url = "/en/"
+      weight = 1
+    [[languages.en.menus.main]]
+      name = "Portfolio"
+      url = "/en/portfolio/"
+      weight = 2
+    [[languages.en.menus.main]]
+      name = "Resume"
+      url = "/en/resume/"
+      weight = 3
+    [[languages.en.menus.main]]
+      name = "Contact"
+      url = "/en/contact/"
+      weight = 4
