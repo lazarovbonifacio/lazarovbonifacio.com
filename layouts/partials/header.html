@@ -1,0 +1,88 @@
+{{- $current := . -}}
+<header class="print:hidden no-print sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur dark:border-slate-800 dark:bg-slate-950/90">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+    <a href="{{ .Site.Home.RelPermalink }}" class="flex items-center gap-2 text-base font-bold tracking-tight text-slate-900 hover:text-sky-600 dark:text-slate-100 dark:hover:text-sky-400">
+      <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 font-mono text-xs font-semibold text-white dark:bg-sky-500 dark:text-slate-950">LB</span>
+      <span>Lázaro Bonifácio</span>
+    </a>
+
+    <nav aria-label="Main navigation" class="hidden items-center gap-1 md:flex">
+      {{- range .Site.Menus.main }}
+        {{- $isActive := or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) (eq $current.RelPermalink .URL) -}}
+        <a href="{{ .URL }}"
+           class="rounded-md px-3 py-2 text-sm font-medium transition-colors {{ if $isActive }}bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300{{ else }}text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-white{{ end }}"
+           {{- if $isActive }} aria-current="page"{{- end }}>
+          {{ .Name }}
+        </a>
+      {{- end }}
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <div class="flex items-center rounded-lg border border-slate-200 bg-slate-100/70 p-0.5 text-xs font-semibold dark:border-slate-700 dark:bg-slate-900" aria-label="{{ i18n "lang_switch" }}">
+        <span class="rounded-md bg-white px-2 py-1 text-slate-900 shadow-sm dark:bg-slate-800 dark:text-white" aria-current="true">
+          {{ upper .Language.Lang }}
+        </span>
+        {{- if .Translations }}
+          {{- range .Translations }}
+          <a href="{{ .RelPermalink }}"
+             data-lang-switch="{{ .Language.Lang }}"
+             hreflang="{{ .Language.Lang }}"
+             class="rounded-md px-2 py-1 text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">
+            {{ upper .Language.Lang }}
+          </a>
+          {{- end }}
+        {{- else }}
+          {{- range .Site.Languages }}
+            {{- if ne .Lang $current.Language.Lang }}
+            <a href="/{{ .Lang }}/"
+               data-lang-switch="{{ .Lang }}"
+               hreflang="{{ .Lang }}"
+               class="rounded-md px-2 py-1 text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">
+              {{ upper .Lang }}
+            </a>
+            {{- end }}
+          {{- end }}
+        {{- end }}
+      </div>
+
+      <button id="theme-toggle"
+              type="button"
+              aria-label="{{ i18n "theme_toggle" }}"
+              class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800">
+        <svg class="h-4 w-4 dark:hidden" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+        <svg class="hidden h-4 w-4 dark:block" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5" />
+          <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+        </svg>
+      </button>
+
+      <button id="mobile-menu-toggle"
+              type="button"
+              aria-label="{{ i18n "nav_toggle" }}"
+              aria-controls="mobile-menu"
+              aria-expanded="false"
+              class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 md:hidden dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800">
+        <svg class="h-5 w-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-menu" aria-label="Mobile navigation" class="hidden border-t border-slate-200 bg-white px-4 py-3 md:hidden dark:border-slate-800 dark:bg-slate-950">
+    <div class="flex flex-col gap-1">
+      {{- range .Site.Menus.main }}
+        {{- $isActive := or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) (eq $current.RelPermalink .URL) -}}
+        <a href="{{ .URL }}"
+           class="rounded-md px-3 py-2 text-sm font-medium {{ if $isActive }}bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300{{ else }}text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800{{ end }}"
+           {{- if $isActive }} aria-current="page"{{- end }}>
+          {{ .Name }}
+        </a>
+      {{- end }}
+    </div>
+  </nav>
+</header>

@@ -1,0 +1,17 @@
+<footer class="print:hidden no-print border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
+  <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 py-8 text-sm text-slate-600 sm:flex-row sm:items-center sm:px-6 lg:px-8 dark:text-slate-400">
+    <div>
+      <p class="font-medium text-slate-900 dark:text-slate-100">
+        &copy; {{ now.Year }} {{ .Site.Params.author }}. {{ i18n "footer_rights" }}
+      </p>
+      <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
+        {{ i18n "built_with" }}
+      </p>
+    </div>
+    <div class="flex flex-wrap items-center gap-4">
+      <a href="{{ .Site.Params.github }}" target="_blank" rel="noopener noreferrer" class="hover:text-sky-600 dark:hover:text-sky-400">GitHub</a>
+      <a href="{{ .Site.Params.linkedin }}" target="_blank" rel="noopener noreferrer" class="hover:text-sky-600 dark:hover:text-sky-400">LinkedIn</a>
+      <a href="mailto:{{ .Site.Params.email }}" class="hover:text-sky-600 dark:hover:text-sky-400">{{ .Site.Params.email }}</a>
+    </div>
+  </div>
+</footer>
