@@ -1,0 +1,224 @@
+{{ define "main" }}
+<section class="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
+  <div data-resume-controls class="print:hidden no-print mb-6 flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center dark:border-slate-800 dark:bg-slate-900">
+    <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Resume focus track">
+      <button type="button"
+              role="tab"
+              aria-selected="true"
+              data-track-btn="platform"
+              class="rounded-lg border border-sky-600 bg-sky-600 px-3.5 py-2 text-xs font-semibold text-white transition-colors dark:border-sky-500 dark:bg-sky-500 dark:text-slate-950">
+        {{ i18n "track_platform" }}
+      </button>
+      <button type="button"
+              role="tab"
+              aria-selected="false"
+              data-track-btn="sre"
+              class="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700">
+        {{ i18n "track_sre" }}
+      </button>
+    </div>
+
+    <button type="button"
+            onclick="window.print()"
+            class="inline-flex items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-slate-700 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-white">
+      <svg class="h-4 w-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 6 2 18 2 18 9" />
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+        <rect x="6" y="14" width="12" height="8" />
+      </svg>
+      {{ i18n "export_pdf" }}
+    </button>
+  </div>
+
+  <div class="resume-sheet rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-sm sm:p-10 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100">
+    <header class="border-b border-slate-300 pb-4 text-center dark:border-slate-700">
+      <h1 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+        {{ .Params.profile.name }}
+      </h1>
+      <p data-tracks="platform" class="mt-1 text-sm font-semibold text-sky-700 dark:text-sky-400">
+        {{ .Params.tracks.platform.headline }}
+      </p>
+      <p data-tracks="sre" class="mt-1 hidden text-sm font-semibold text-sky-700 dark:text-sky-400">
+        {{ .Params.tracks.sre.headline }}
+      </p>
+      <p class="mt-2 text-xs text-slate-700 dark:text-slate-300">
+        {{ .Params.profile.location }} &bull;
+        {{ .Params.profile.phone }} &bull;
+        <a href="mailto:{{ .Params.profile.email }}" class="underline">{{ .Params.profile.email }}</a>
+      </p>
+      <p class="mt-1 text-xs text-slate-700 dark:text-slate-300">
+        <a href="https://{{ .Params.profile.linkedin }}" target="_blank" rel="noopener noreferrer" class="underline">{{ .Params.profile.linkedin }}</a> &bull;
+        <a href="https://{{ .Params.profile.github }}" target="_blank" rel="noopener noreferrer" class="underline">{{ .Params.profile.github }}</a> &bull;
+        <a href="{{ .Site.BaseURL }}" class="underline">{{ .Params.profile.website }}</a>
+      </p>
+    </header>
+
+    <section class="mt-5">
+      <h2 class="border-b border-slate-300 pb-1 text-xs font-bold uppercase tracking-wider text-slate-900 dark:border-slate-700 dark:text-white">
+        {{ i18n "summary_heading" }}
+      </h2>
+      <p data-tracks="platform" class="mt-2 text-sm leading-relaxed text-slate-800 dark:text-slate-200">
+        {{ .Params.tracks.platform.summary }}
+      </p>
+      <p data-tracks="sre" class="mt-2 hidden text-sm leading-relaxed text-slate-800 dark:text-slate-200">
+        {{ .Params.tracks.sre.summary }}
+      </p>
+    </section>
+
+    <section class="mt-5">
+      <h2 class="border-b border-slate-300 pb-1 text-xs font-bold uppercase tracking-wider text-slate-900 dark:border-slate-700 dark:text-white">
+        {{ i18n "skills_heading" }}
+      </h2>
+      <ul class="mt-2 space-y-1 text-sm text-slate-800 dark:text-slate-200">
+        {{- range .Params.skills }}
+          {{- $visible := or (in .tracks "all") (in .tracks "platform") -}}
+        <li data-tracks="{{ delimit .tracks "," }}" class="{{ if not $visible }}hidden{{ end }}">
+          {{ .text | markdownify }}
+        </li>
+        {{- end }}
+      </ul>
+    </section>
+
+    <section class="mt-5">
+      <h2 class="border-b border-slate-300 pb-1 text-xs font-bold uppercase tracking-wider text-slate-900 dark:border-slate-700 dark:text-white">
+        {{ i18n "experience_heading" }}
+      </h2>
+      <div class="mt-3 space-y-4">
+        {{- range .Params.experience }}
+        <article class="resume-block">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">
+              {{ .company }}{{- with .location }} <span class="font-normal text-slate-600 dark:text-slate-400">— {{ . }}</span>{{- end }}
+            </h3>
+            <span class="text-xs font-medium text-slate-600 dark:text-slate-400">{{ .dates }}</span>
+          </div>
+          <p class="text-xs font-semibold italic text-slate-800 dark:text-slate-200">
+            {{- if and .role_sre (ne .role_sre .role_platform) -}}
+              <span data-tracks="platform">{{ .role_platform }}</span>
+              <span data-tracks="sre" class="hidden">{{ .role_sre }}</span>
+            {{- else -}}
+              {{ .role_platform }}
+            {{- end -}}
+          </p>
+          {{- with .context }}
+          <p class="mt-0.5 text-xs text-slate-600 dark:text-slate-400">{{ . }}</p>
+          {{- end }}
+          <ul class="mt-1.5 list-disc space-y-1 pl-5 text-sm leading-snug text-slate-800 dark:text-slate-200">
+            {{- range .bullets }}
+              {{- $visible := or (in .tracks "all") (in .tracks "platform") -}}
+            <li data-tracks="{{ delimit .tracks "," }}" class="{{ if not $visible }}hidden{{ end }}">
+              {{ .text | markdownify }}
+            </li>
+            {{- end }}
+          </ul>
+        </article>
+        {{- end }}
+      </div>
+    </section>
+
+    {{- with .Params.career_break }}
+    <section class="mt-5">
+      <h2 class="border-b border-slate-300 pb-1 text-xs font-bold uppercase tracking-wider text-slate-900 dark:border-slate-700 dark:text-white">
+        {{ i18n "career_break_heading" }}
+      </h2>
+      <article class="resume-block mt-2">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white">
+            {{ .title }} <span class="font-normal text-slate-600 dark:text-slate-400">— {{ .location }}</span>
+          </h3>
+          <span class="text-xs font-medium text-slate-600 dark:text-slate-400">{{ .dates }}</span>
+        </div>
+        <ul class="mt-1 list-disc space-y-1 pl-5 text-sm leading-snug text-slate-800 dark:text-slate-200">
+          <li>{{ .text | markdownify }}</li>
+        </ul>
+      </article>
+    </section>
+    {{- end }}
+
+    <section class="mt-5">
+      <h2 class="border-b border-slate-300 pb-1 text-xs font-bold uppercase tracking-wider text-slate-900 dark:border-slate-700 dark:text-white">
+        {{ i18n "projects_heading" }}
+      </h2>
+      <div class="mt-2 space-y-3">
+        {{- range .Params.projects }}
+          {{- $visible := or (in .tracks "all") (in .tracks "platform") -}}
+        <article data-tracks="{{ delimit .tracks "," }}" class="resume-block {{ if not $visible }}hidden{{ end }}">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">
+              {{ .name }}{{- with .subtitle }} <span class="font-normal text-slate-600 dark:text-slate-400">| {{ . }}</span>{{- end }}
+            </h3>
+            {{- with .url }}
+            <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="text-xs underline text-sky-700 dark:text-sky-400">{{ . }}</a>
+            {{- end }}
+          </div>
+          <ul class="mt-1 list-disc space-y-1 pl-5 text-sm leading-snug text-slate-800 dark:text-slate-200">
+            <li>{{ .text | markdownify }}</li>
+          </ul>
+        </article>
+        {{- end }}
+      </div>
+    </section>
+
+    <section class="mt-5">
+      <h2 class="border-b border-slate-300 pb-1 text-xs font-bold uppercase tracking-wider text-slate-900 dark:border-slate-700 dark:text-white">
+        {{ i18n "education_heading" }}
+      </h2>
+      <div class="mt-2 space-y-1.5">
+        {{- range .Params.education }}
+        <article class="resume-block flex flex-wrap items-baseline justify-between gap-2 text-sm">
+          <div>
+            <span class="font-bold text-slate-900 dark:text-white">{{ .degree }}</span>
+            <span class="text-slate-700 dark:text-slate-300"> — {{ .institution }}</span>
+          </div>
+          <span class="text-xs font-medium text-slate-600 dark:text-slate-400">{{ .dates }}</span>
+        </article>
+        {{- end }}
+      </div>
+    </section>
+
+    <section class="mt-5">
+      <h2 class="border-b border-slate-300 pb-1 text-xs font-bold uppercase tracking-wider text-slate-900 dark:border-slate-700 dark:text-white">
+        {{ i18n "certifications_heading" }}
+      </h2>
+      <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-800 dark:text-slate-200">
+        {{- range .Params.certifications }}
+        <li class="resume-block">{{ . | markdownify }}</li>
+        {{- end }}
+      </ul>
+    </section>
+  </div>
+</section>
+{{ end }}
+
+{{ define "scripts" }}
+<script>
+  (function () {
+    var buttons = document.querySelectorAll('[data-track-btn]');
+    var trackItems = document.querySelectorAll('[data-tracks]');
+    if (!buttons.length || !trackItems.length) return;
+
+    var activeClasses = ['border-sky-600', 'bg-sky-600', 'text-white', 'dark:border-sky-500', 'dark:bg-sky-500', 'dark:text-slate-950'];
+    var inactiveClasses = ['border-slate-300', 'bg-white', 'text-slate-700', 'hover:bg-slate-100', 'dark:border-slate-700', 'dark:bg-slate-800', 'dark:text-slate-300', 'dark:hover:bg-slate-700'];
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var selected = btn.getAttribute('data-track-btn') || 'platform';
+
+        buttons.forEach(function (other) {
+          var isSelected = other === btn;
+          other.setAttribute('aria-selected', String(isSelected));
+          activeClasses.forEach(function (cls) { other.classList.toggle(cls, isSelected); });
+          inactiveClasses.forEach(function (cls) { other.classList.toggle(cls, !isSelected); });
+        });
+
+        trackItems.forEach(function (el) {
+          var raw = el.getAttribute('data-tracks') || '';
+          var tags = raw.split(',').map(function (t) { return t.trim(); });
+          var visible = tags.indexOf('all') !== -1 || tags.indexOf(selected) !== -1;
+          el.classList.toggle('hidden', !visible);
+        });
+      });
+    });
+  })();
+</script>
+{{ end }}

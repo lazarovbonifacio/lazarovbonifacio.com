@@ -20,7 +20,8 @@ function collectHtmlFiles(dir) {
 }
 
 function getLocalizedPages() {
-  return [...collectHtmlFiles(path.join(PUBLIC_DIR, 'pt')), ...collectHtmlFiles(path.join(PUBLIC_DIR, 'en'))];
+  return [...collectHtmlFiles(path.join(PUBLIC_DIR, 'pt')), ...collectHtmlFiles(path.join(PUBLIC_DIR, 'en'))]
+    .filter((file) => !/http-equiv=["']?refresh/i.test(fs.readFileSync(file, 'utf8')));
 }
 
 test('build outputs root redirect and localized entrypoints', () => {
@@ -168,5 +169,47 @@ test('bilingual portfolio pages render real projects, tag filters, and cross-lan
 
     assert.match(html, /https:\/\/github\.com\/lazarovbonifacio\/enterprise-aws-blueprint/i, `${rel} missing enterprise-aws-blueprint link`);
     assert.match(html, /https:\/\/github\.com\/lazarovbonifacio\/devops-prefight-mcp/i, `${rel} missing devops-prefight-mcp link`);
+  }
+});
+
+test('bilingual Harvard ATS resume pages pair cross-language slugs, include track switcher, and print controls', () => {
+  const aliasFile = path.join(PUBLIC_DIR, 'resume-cv', 'index.html');
+  assert.ok(fs.existsSync(aliasFile), 'missing legacy /resume-cv/index.html alias');
+  const aliasHtml = fs.readFileSync(aliasFile, 'utf8');
+  assert.match(aliasHtml, /\/en\/resume\//i, '/resume-cv/ alias should redirect to /en/resume/');
+
+  const cases = [
+    {
+      file: path.join(PUBLIC_DIR, 'pt', 'curriculo', 'index.html'),
+      switchHref: '/en/resume/',
+      switchLang: 'en'
+    },
+    {
+      file: path.join(PUBLIC_DIR, 'en', 'resume', 'index.html'),
+      switchHref: '/pt/curriculo/',
+      switchLang: 'pt'
+    }
+  ];
+
+  for (const c of cases) {
+    assert.ok(fs.existsSync(c.file), `missing ${c.file}`);
+    const html = fs.readFileSync(c.file, 'utf8');
+    const rel = path.relative(PUBLIC_DIR, c.file);
+
+    const switchRegex = new RegExp(`href=["']?${c.switchHref}["']?[^>]*data-lang-switch=["']?${c.switchLang}["']?`, 'i');
+    assert.match(html, switchRegex, `${rel} language switcher should point to ${c.switchHref}`);
+
+    assert.match(html, /window\.print\(\)/, `${rel} missing window.print() button`);
+    assert.match(html, /data-track-btn=["']?platform["']?/i, `${rel} missing platform track switcher`);
+    assert.match(html, /data-track-btn=["']?sre["']?/i, `${rel} missing sre track switcher`);
+    assert.match(html, /data-resume-controls[^>]*?(?:print:hidden|no-print)|(?:print:hidden|no-print)[^>]*data-resume-controls/i, `${rel} control bar missing print:hidden/no-print`);
+
+    assert.match(html, /Kuberlink/, `${rel} missing Kuberlink experience`);
+    assert.match(html, /Akross/, `${rel} missing Akross experience`);
+    assert.match(html, /Bom dia Supermercado/, `${rel} missing Bom dia Supermercado experience`);
+    assert.match(html, /AWS Certified Developer/, `${rel} missing AWS certification`);
+    assert.match(html, /<article\b[^>]*resume-block/i, `${rel} missing semantic <article class="resume-block">`);
+    assert.match(html, /<h2\b/i, `${rel} missing semantic <h2>`);
+    assert.match(html, /<ul\b/i, `${rel} missing semantic <ul>`);
   }
 });
