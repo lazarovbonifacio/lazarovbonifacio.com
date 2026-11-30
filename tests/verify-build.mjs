@@ -213,3 +213,40 @@ test('bilingual Harvard ATS resume pages pair cross-language slugs, include trac
     assert.match(html, /<ul\b/i, `${rel} missing semantic <ul>`);
   }
 });
+
+test('bilingual contact pages have zero forms, direct channels, inline SVGs, and copy-email control', () => {
+  const cases = [
+    {
+      file: path.join(PUBLIC_DIR, 'pt', 'contato', 'index.html'),
+      switchHref: '/en/contact/',
+      switchLang: 'en'
+    },
+    {
+      file: path.join(PUBLIC_DIR, 'en', 'contact', 'index.html'),
+      switchHref: '/pt/contato/',
+      switchLang: 'pt'
+    }
+  ];
+
+  for (const c of cases) {
+    assert.ok(fs.existsSync(c.file), `missing ${c.file}`);
+    const html = fs.readFileSync(c.file, 'utf8');
+    const rel = path.relative(PUBLIC_DIR, c.file);
+
+    assert.ok(!/<form\b/i.test(html), `${rel} must not contain any <form> element`);
+
+    const switchRegex = new RegExp(`href=["']?${c.switchHref}["']?[^>]*data-lang-switch=["']?${c.switchLang}["']?`, 'i');
+    assert.match(html, switchRegex, `${rel} language switcher should point to ${c.switchHref}`);
+
+    assert.match(html, /linkedin\.com\/in\/lazarovbonifacio/i, `${rel} missing LinkedIn URL`);
+    assert.match(html, /https:\/\/wa\.me\/5584988135261/i, `${rel} missing WhatsApp URL`);
+    assert.match(html, /mailto:contact@lazarovbonifacio\.com/i, `${rel} missing mailto link`);
+    assert.match(html, /id=["']?copy-email-btn["']?[^>]*data-email=["']?contact@lazarovbonifacio\.com["']?|data-email=["']?contact@lazarovbonifacio\.com["']?[^>]*id=["']?copy-email-btn["']?/i, `${rel} missing #copy-email-btn with data-email`);
+    assert.match(html, /id=["']?copy-email-feedback["']?/i, `${rel} missing #copy-email-feedback`);
+
+    const mainMatch = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
+    assert.ok(mainMatch, `${rel} missing <main>`);
+    const svgCount = (mainMatch[1].match(/<svg\b/gi) || []).length;
+    assert.ok(svgCount >= 3, `${rel} expected at least 3 inline <svg> icons in <main>, got ${svgCount}`);
+  }
+});
