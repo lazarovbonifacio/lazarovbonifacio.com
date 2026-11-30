@@ -73,3 +73,50 @@ test('localized HTML pages include hreflang links, print-hidden header/footer, a
     assert.match(css, /break-inside:\s*avoid/i, 'built CSS missing break-inside: avoid');
   }
 });
+
+test('bilingual landing pages render positioning, 4 pillars, highlights, CTAs, and switcher', () => {
+  const rootHtml = fs.readFileSync(path.join(PUBLIC_DIR, 'index.html'), 'utf8');
+  assert.match(rootHtml, /\/pt\//i, 'root index.html should redirect to /pt/');
+
+  const cases = [
+    {
+      file: path.join(PUBLIC_DIR, 'pt', 'index.html'),
+      portfolioHref: '/pt/portfolio/',
+      resumeHref: '/pt/curriculo/',
+      switchHref: '/en/',
+      switchLang: 'en'
+    },
+    {
+      file: path.join(PUBLIC_DIR, 'en', 'index.html'),
+      portfolioHref: '/en/portfolio/',
+      resumeHref: '/en/resume/',
+      switchHref: '/pt/',
+      switchLang: 'pt'
+    }
+  ];
+
+  for (const c of cases) {
+    const html = fs.readFileSync(c.file, 'utf8');
+    const rel = path.relative(PUBLIC_DIR, c.file);
+
+    assert.match(html, /Lázaro V\. Bonifácio/, `${rel} missing author name`);
+    assert.match(html, /DevOps/i, `${rel} missing DevOps positioning`);
+    assert.match(html, /Cloud/i, `${rel} missing Cloud positioning`);
+    assert.match(html, /(Platform Engineering|Engenharia de Plataforma|Platform)/i, `${rel} missing Platform positioning`);
+    assert.match(html, /SRE/i, `${rel} missing SRE positioning`);
+
+    const pillarCount = (html.match(/data-pillar-card/g) || []).length;
+    assert.equal(pillarCount, 4, `${rel} expected 4 core value pillars, got ${pillarCount}`);
+
+    assert.match(html, /32%/, `${rel} missing 32% EC2 savings metric`);
+    assert.match(html, /35%/, `${rel} missing 35% MTTR metric`);
+    assert.match(html, /100% CIS/i, `${rel} missing 100% CIS compliance metric`);
+    assert.match(html, /Claro Telecom/i, `${rel} missing biography context`);
+
+    assert.ok(html.includes(c.portfolioHref), `${rel} missing portfolio CTA ${c.portfolioHref}`);
+    assert.ok(html.includes(c.resumeHref), `${rel} missing resume CTA ${c.resumeHref}`);
+
+    const switchRegex = new RegExp(`href=["']?${c.switchHref}["']?[^>]*data-lang-switch=["']?${c.switchLang}["']?`, 'i');
+    assert.match(html, switchRegex, `${rel} language switcher should point to ${c.switchHref}`);
+  }
+});
