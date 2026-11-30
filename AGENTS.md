@@ -9,7 +9,7 @@
 
 ## Bilingual i18n Contract
 
-- Default language is `pt` with `defaultContentLanguageInSubdir = true` (`/pt/` and `/en/`).
+- Default language is `en` with `defaultContentLanguageInSubdir = true` (`/en/` and `/pt/`).
 - Every localized page pair **must** share the exact same `translationKey` in front matter (`home`, `portfolio`, `resume`, `contact`) so `.Translations`, `data-lang-switch`, and `<link rel="alternate" hreflang="...">` pair cross-slug routes (`/pt/curriculo/` <-> `/en/resume/`, `/pt/contato/` <-> `/en/contact/`).
 - Every UI label key in `i18n/pt.toml` must exist in `i18n/en.toml` (and vice versa).
 - Keep `languageCode` and `languageName` in `hugo.toml` for compatibility with CI's Hugo `0.145.0` until CI is upgraded beyond `0.158.0`.

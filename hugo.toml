@@ -1,6 +1,6 @@
 baseURL = "https://lazarovbonifacio.com/"
 enableRobotsTXT = true
-defaultContentLanguage = "pt"
+defaultContentLanguage = "en"
 defaultContentLanguageInSubdir = true
 disableKinds = ["taxonomy", "term", "RSS"]
 
@@ -27,7 +27,7 @@ disableKinds = ["taxonomy", "term", "RSS"]
     contentDir = "content/pt"
     languageName = "Português"
     languageCode = "pt-BR"
-    weight = 1
+    weight = 2
     title = "Lázaro V. Bonifácio | Engenheiro de Plataforma, Cloud, DevOps & SRE Sênior"
     [languages.pt.params]
       description = "Engenheiro de Plataforma, Cloud, DevOps e SRE Sênior especialista em Kubernetes (EKS), AWS multi-account, Terraform/Terragrunt, GitOps (ArgoCD), Observabilidade (LGTM/OTel), FinOps e ferramentas em Go."
@@ -53,7 +53,7 @@ disableKinds = ["taxonomy", "term", "RSS"]
     contentDir = "content/en"
     languageName = "English"
     languageCode = "en-US"
-    weight = 2
+    weight = 1
     title = "Lázaro V. Bonifácio | Senior Platform, Cloud, DevOps & SRE Engineer"
     [languages.en.params]
       description = "Senior Platform, Cloud, DevOps, and SRE Engineer specializing in Kubernetes (EKS), multi-account AWS architectures, Terraform/Terragrunt, GitOps (ArgoCD), Observability (LGTM/OTel), FinOps, and custom Go tooling."

@@ -79,7 +79,7 @@ test('localized HTML pages include hreflang links, print-hidden header/footer, a
 
 test('bilingual landing pages render positioning, 4 pillars, highlights, CTAs, and switcher', () => {
   const rootHtml = fs.readFileSync(path.join(PUBLIC_DIR, 'index.html'), 'utf8');
-  assert.match(rootHtml, /\/pt\//i, 'root index.html should redirect to /pt/');
+  assert.match(rootHtml, /\/en\//i, 'root index.html should redirect to /en/');
 
   const cases = [
     {

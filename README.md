@@ -9,8 +9,8 @@
 ├── .github/workflows/deploy.yml   # CI build, verification, and FTPS deploy to /public_html/
 ├── assets/css/main.css            # Tailwind directives + @media print A4 / Dark Mode overrides
 ├── content/
-│   ├── pt/                        # Portuguese (default): _index.md, portfolio.md, curriculo.md, contato.md
-│   └── en/                        # English: _index.md, portfolio.md, resume.md, contact.md
+│   ├── pt/                        # Portuguese: _index.md, portfolio.md, curriculo.md, contato.md
+│   └── en/                        # English (default): _index.md, portfolio.md, resume.md, contact.md
 ├── docs/                          # Content & resume sources of truth (master.md, WEBSITE_REPOSITIONING_COPY.md)
 ├── i18n/                          # UI strings (pt.toml, en.toml)
 ├── layouts/
