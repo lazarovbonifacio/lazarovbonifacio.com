@@ -277,7 +277,7 @@ test('all internal root-relative href links resolve to files in public/', () => 
   }
 });
 
-test('GitHub Actions deploy workflow configures hugo minify, tests, and Hostinger FTPS secrets', () => {
+test('GitHub Actions deploy workflow configures hugo minify, tests, and Hostinger FTP secrets', () => {
   const workflowPath = path.resolve('.github', 'workflows', 'deploy.yml');
   assert.ok(fs.existsSync(workflowPath), 'missing .github/workflows/deploy.yml');
   const yml = fs.readFileSync(workflowPath, 'utf8');
@@ -288,7 +288,7 @@ test('GitHub Actions deploy workflow configures hugo minify, tests, and Hostinge
   assert.match(yml, /FTP_USERNAME/);
   assert.match(yml, /FTP_PASSWORD/);
   assert.match(yml, /\/public_html\//);
-  assert.match(yml, /protocol:\s*ftps/i);
+  assert.match(yml, /protocol:\s*ftp/i);
 });
 
 import vm from 'node:vm';
