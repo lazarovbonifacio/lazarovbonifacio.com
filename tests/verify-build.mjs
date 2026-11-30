@@ -120,3 +120,53 @@ test('bilingual landing pages render positioning, 4 pillars, highlights, CTAs, a
     assert.match(html, switchRegex, `${rel} language switcher should point to ${c.switchHref}`);
   }
 });
+
+test('bilingual portfolio pages render real projects, tag filters, and cross-language switcher', () => {
+  const cases = [
+    {
+      file: path.join(PUBLIC_DIR, 'pt', 'portfolio', 'index.html'),
+      switchHref: '/en/portfolio/',
+      switchLang: 'en'
+    },
+    {
+      file: path.join(PUBLIC_DIR, 'en', 'portfolio', 'index.html'),
+      switchHref: '/pt/portfolio/',
+      switchLang: 'pt'
+    }
+  ];
+
+  const expectedProjects = [
+    'Enterprise AWS Blueprint',
+    'DevOps Preflight MCP',
+    'Valinor Multi-Cloud Platform',
+    'Simple Machine',
+    'Projeto Asus Brasil — IMD/UFRN'
+  ];
+
+  const requiredTags = ['Kubernetes', 'Terraform', 'Go', 'AWS', 'CI/CD', 'Observability'];
+
+  for (const c of cases) {
+    assert.ok(fs.existsSync(c.file), `missing ${c.file}`);
+    const html = fs.readFileSync(c.file, 'utf8');
+    const rel = path.relative(PUBLIC_DIR, c.file);
+
+    const switchRegex = new RegExp(`href=["']?${c.switchHref}["']?[^>]*data-lang-switch=["']?${c.switchLang}["']?`, 'i');
+    assert.match(html, switchRegex, `${rel} language switcher should point to ${c.switchHref}`);
+
+    const cards = html.match(/data-project-card/g) || [];
+    assert.ok(cards.length >= 5, `${rel} expected at least 5 project cards, got ${cards.length}`);
+
+    for (const title of expectedProjects) {
+      assert.ok(html.includes(title), `${rel} missing project "${title}"`);
+    }
+
+    assert.match(html, /<button\b[^>]*data-tag=["']?all["']?[^>]*portfolio-filter-btn|<button\b[^>]*portfolio-filter-btn[^>]*data-tag=["']?all["']?/i, `${rel} missing all filter button`);
+    for (const tag of requiredTags) {
+      assert.match(html, new RegExp(`data-tag=["']?${tag}["']?`, 'i'), `${rel} missing filter button for tag ${tag}`);
+      assert.match(html, new RegExp(`data-tags=["'][^"']*${tag}[^"']*["']`, 'i'), `${rel} missing project card with data-tags containing ${tag}`);
+    }
+
+    assert.match(html, /https:\/\/github\.com\/lazarovbonifacio\/enterprise-aws-blueprint/i, `${rel} missing enterprise-aws-blueprint link`);
+    assert.match(html, /https:\/\/github\.com\/lazarovbonifacio\/devops-prefight-mcp/i, `${rel} missing devops-prefight-mcp link`);
+  }
+});
