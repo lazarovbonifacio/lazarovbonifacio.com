@@ -250,3 +250,39 @@ test('bilingual contact pages have zero forms, direct channels, inline SVGs, and
     assert.ok(svgCount >= 3, `${rel} expected at least 3 inline <svg> icons in <main>, got ${svgCount}`);
   }
 });
+
+test('all internal root-relative href links resolve to files in public/', () => {
+  const htmlFiles = collectHtmlFiles(PUBLIC_DIR);
+  assert.ok(htmlFiles.length > 0, 'expected generated HTML files in public/');
+
+  for (const file of htmlFiles) {
+    const html = fs.readFileSync(file, 'utf8').replace(/<script\b[\s\S]*?<\/script>/gi, '');
+    const rel = path.relative(PUBLIC_DIR, file);
+    const matches = [...html.matchAll(/\bhref=["']?(\/[^"'\s>]*)["']?/gi)];
+
+    for (const m of matches) {
+      const rawHref = m[1];
+      if (rawHref.startsWith('//')) continue;
+      const cleanPath = rawHref.split('#')[0].split('?')[0].replace(/^\//, '');
+      const directFile = path.join(PUBLIC_DIR, cleanPath);
+      const indexFile = path.join(PUBLIC_DIR, cleanPath, 'index.html');
+      const exists = (fs.existsSync(directFile) && fs.statSync(directFile).isFile()) ||
+                     (fs.existsSync(indexFile) && fs.statSync(indexFile).isFile());
+      assert.ok(exists, `${rel} has broken internal link: ${rawHref}`);
+    }
+  }
+});
+
+test('GitHub Actions deploy workflow configures hugo minify, tests, and Hostinger FTPS secrets', () => {
+  const workflowPath = path.resolve('.github', 'workflows', 'deploy.yml');
+  assert.ok(fs.existsSync(workflowPath), 'missing .github/workflows/deploy.yml');
+  const yml = fs.readFileSync(workflowPath, 'utf8');
+
+  assert.match(yml, /hugo --minify/);
+  assert.match(yml, /npm test/);
+  assert.match(yml, /FTP_SERVER/);
+  assert.match(yml, /FTP_USERNAME/);
+  assert.match(yml, /FTP_PASSWORD/);
+  assert.match(yml, /\/public_html\//);
+  assert.match(yml, /protocol:\s*ftps/i);
+});
