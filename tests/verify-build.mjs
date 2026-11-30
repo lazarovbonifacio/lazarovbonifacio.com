@@ -287,7 +287,7 @@ test('GitHub Actions deploy workflow configures hugo minify, tests, and Hostinge
   assert.match(yml, /FTP_SERVER/);
   assert.match(yml, /FTP_USERNAME/);
   assert.match(yml, /FTP_PASSWORD/);
-  assert.match(yml, /\/public_html\//);
+  assert.match(yml, /\/domains\/lazarovbonifacio\.com\/public_html\//);
   assert.match(yml, /protocol:\s*ftp/i);
 });
 

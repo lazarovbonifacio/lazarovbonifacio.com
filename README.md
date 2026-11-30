@@ -6,7 +6,7 @@
 
 ```text
 .
-├── .github/workflows/deploy.yml   # CI build, verification, and FTPS deploy to /public_html/
+├── .github/workflows/deploy.yml   # CI build, verification, and FTPS deploy to /domains/lazarovbonifacio.com/public_html/
 ├── assets/css/main.css            # Tailwind directives + @media print A4 / Dark Mode overrides
 ├── content/
 │   ├── pt/                        # Portuguese: _index.md, portfolio.md, curriculo.md, contato.md
@@ -71,4 +71,4 @@ In GitHub repository **Settings → Secrets and variables → Actions**, configu
 | `FTP_USERNAME` | Hostinger FTP account username |
 | `FTP_PASSWORD` | Hostinger FTP account password |
 
-Pushes to `main` (or manual `workflow_dispatch` runs) install dependencies, compile `public/` with `hugo --minify`, run `npm test`, and upload `./public/` over FTPS to `/public_html/`.
+Pushes to `main` (or manual `workflow_dispatch` runs) install dependencies, compile `public/` with `hugo --minify`, run `npm test`, and upload `./public/` over FTPS to `/domains/lazarovbonifacio.com/public_html/`.

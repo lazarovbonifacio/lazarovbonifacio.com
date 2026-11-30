@@ -55,4 +55,4 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftp
           local-dir: ./public/
-          server-dir: /public_html/
+          server-dir: /domains/lazarovbonifacio.com/public_html/
