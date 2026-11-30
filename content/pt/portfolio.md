@@ -14,7 +14,6 @@ projects:
     impact: "Redução de até 40% na capacidade ociosa e nos gastos de computação EC2 com resposta de autoscaling abaixo de 1 minuto."
     tags: ["AWS", "Kubernetes", "Terraform", "CI/CD", "Observability"]
     repo_url: "https://github.com/lazarovbonifacio/enterprise-aws-blueprint"
-    demo_url: "/pt/curriculo/"
 
   - title: "DevOps Preflight MCP"
     subtitle: "CLI Determinística em Go & Servidor Model Context Protocol (MCP)"
@@ -23,7 +22,6 @@ projects:
     impact: "Zero incidentes por depreciação de APIs/CRDs em upgrades validados e eliminação de quebras recorrentes em pipelines."
     tags: ["Go", "Kubernetes", "CI/CD", "Observability"]
     repo_url: "https://github.com/lazarovbonifacio/devops-prefight-mcp"
-    demo_url: "/pt/curriculo/"
 
   - title: "Valinor Multi-Cloud Platform"
     subtitle: "Landing Zone Multi-Cloud & Internal Developer Platform (IDP)"
@@ -32,7 +30,6 @@ projects:
     impact: "Provisionamento Day-0 100% automatizado e redução de 80% no tempo de onboarding e scaffolding de novos microsserviços."
     tags: ["Kubernetes", "Terraform", "CI/CD", "Observability"]
     repo_url: "https://github.com/lazarovbonifacio/valinor-infra"
-    demo_url: "/pt/curriculo/"
 
   - title: "Simple Machine"
     subtitle: "Ambientes Determinísticos de Desenvolvimento via IaC"
@@ -41,7 +38,6 @@ projects:
     impact: "Redução de 80% no tempo de setup de novos engenheiros e eliminação completa de drift de configuração local."
     tags: ["Terraform", "CI/CD"]
     repo_url: "https://github.com/lazarovbonifacio/simple_machine"
-    demo_url: "/pt/curriculo/"
 
   - title: "Projeto Asus Brasil — IMD/UFRN"
     subtitle: "Engenheiro DevOps em Pesquisa & Desenvolvimento (Edições 2019 e 2025)"
@@ -49,5 +45,4 @@ projects:
     architecture: "Automação de ambientes Linux, containers Docker, fluxos Git, pipelines de CI/CD e coleta de métricas de execução para validação contínua."
     impact: "Convidado a retornar para uma segunda edição do programa pelo alto desempenho técnico e confiabilidade das entregas."
     tags: ["CI/CD", "Observability"]
-    demo_url: "/pt/curriculo/"
 ---

@@ -21,8 +21,8 @@
 - `@media print` **must** always:
   - Set `@page { size: A4; margin: 10mm 12mm; }`.
   - Force `#ffffff` background and `#000000` text with `!important` on `html`, `html.dark`, `body`, and descendants so Dark Mode never bleeds into PDF exports.
-  - Hide `.no-print`, `.hidden`, `header`, `nav`, and `footer` (`display: none !important`).
-  - Keep `.resume-block` with `break-inside: avoid` and compact typography targeting at most 2 A4 pages.
+  - Hide `.no-print`, `.hidden`, `body > header`, `body > header nav`, and `body > footer` (`display: none !important`; never match `.resume-header` inside `.resume-sheet`).
+  - Keep `.resume-block` and `.resume-sheet li` with `break-inside: avoid`, `.resume-job-head` with `break-after: avoid`, and compact typography targeting at most 2 A4 pages.
 
 ## Verification Gate
 

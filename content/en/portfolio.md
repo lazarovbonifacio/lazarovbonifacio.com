@@ -14,7 +14,6 @@ projects:
     impact: "Cut idle compute capacity and EC2 spend by up to 40% with sub-minute autoscaling response."
     tags: ["AWS", "Kubernetes", "Terraform", "CI/CD", "Observability"]
     repo_url: "https://github.com/lazarovbonifacio/enterprise-aws-blueprint"
-    demo_url: "/en/resume/"
 
   - title: "DevOps Preflight MCP"
     subtitle: "Deterministic Verification CLI & Model Context Protocol (MCP) Server in Go"
@@ -23,7 +22,6 @@ projects:
     impact: "Zero breaking API deprecation incidents across validated upgrades and automated preflight gating in CI/CD."
     tags: ["Go", "Kubernetes", "CI/CD", "Observability"]
     repo_url: "https://github.com/lazarovbonifacio/devops-prefight-mcp"
-    demo_url: "/en/resume/"
 
   - title: "Valinor Multi-Cloud Platform"
     subtitle: "Multi-Cloud Landing Zone & Internal Developer Platform (IDP)"
@@ -32,7 +30,6 @@ projects:
     impact: "100% automated Day-0 provisioning and 80% reduction in new microservice onboarding and scaffolding time."
     tags: ["Kubernetes", "Terraform", "CI/CD", "Observability"]
     repo_url: "https://github.com/lazarovbonifacio/valinor-infra"
-    demo_url: "/en/resume/"
 
   - title: "Simple Machine"
     subtitle: "Deterministic Dev Environments via IaC"
@@ -41,7 +38,6 @@ projects:
     impact: "80% reduction in developer setup time and complete elimination of local configuration drift."
     tags: ["Terraform", "CI/CD"]
     repo_url: "https://github.com/lazarovbonifacio/simple_machine"
-    demo_url: "/en/resume/"
 
   - title: "Projeto Asus Brasil — IMD/UFRN"
     subtitle: "DevOps Engineer in R&D Program (2019 & 2025 Editions)"
@@ -49,5 +45,4 @@ projects:
     architecture: "Automated Linux environments, Docker containers, Git workflows, CI/CD pipelines, and build/test telemetry."
     impact: "Earned a repeat invitation for a second edition of the program for technical excellence and delivery reliability."
     tags: ["CI/CD", "Observability"]
-    demo_url: "/en/resume/"
 ---

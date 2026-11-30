@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "hugo server -D",
-    "build": "hugo --minify",
+    "build": "hugo --minify --cleanDestinationDir",
     "test": "node --test tests/verify-build.mjs"
   },
   "devDependencies": {

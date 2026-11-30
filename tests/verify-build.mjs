@@ -286,3 +286,223 @@ test('GitHub Actions deploy workflow configures hugo minify, tests, and Hostinge
   assert.match(yml, /\/public_html\//);
   assert.match(yml, /protocol:\s*ftps/i);
 });
+
+import vm from 'node:vm';
+
+test('print styles preserve resume header and optimize A4 spacing without coarse job-block breaks', () => {
+  const resumeFiles = [
+    path.join(PUBLIC_DIR, 'pt', 'curriculo', 'index.html'),
+    path.join(PUBLIC_DIR, 'en', 'resume', 'index.html')
+  ];
+
+  for (const file of resumeFiles) {
+    const html = fs.readFileSync(file, 'utf8');
+    const rel = path.relative(PUBLIC_DIR, file);
+    const sheetMatch = html.match(/<div class=["']?resume-sheet\b[^>]*>([\s\S]*?)<\/main>/i);
+    assert.ok(sheetMatch, `${rel} missing .resume-sheet`);
+    assert.ok(!/<header\b/i.test(sheetMatch[1]), `${rel} .resume-sheet must not use <header> tag that @media print could hide`);
+    assert.match(html, /<section\b[^>]*print:p-0/i, `${rel} outer resume <section> missing print:p-0`);
+    assert.ok(!/<article\b[^>]*resume-block[^>]*>\s*<div[^>]*>\s*<h3[^>]*>Kuberlink/i.test(html), `${rel} large multi-bullet job <article> should not carry .resume-block`);
+  }
+
+  const cssFiles = fs.readdirSync(path.join(PUBLIC_DIR, 'css')).filter((f) => f.endsWith('.css'));
+  assert.equal(cssFiles.length, 1, `expected exactly 1 clean fingerprinted CSS file in public/css, got ${cssFiles.length}`);
+  const css = fs.readFileSync(path.join(PUBLIC_DIR, 'css', cssFiles[0]), 'utf8');
+  const printBlock = css.slice(css.indexOf('@media print'));
+  assert.ok(!/(?:^|[,{])\s*header\s*[,{]/m.test(printBlock), '@media print must not use bare header selector');
+  assert.match(printBlock, /\.resume-sheet\s+section/i, '@media print should tighten .resume-sheet section spacing');
+});
+
+test('portfolio project cards do not point Details/Demo links to generic resume page', () => {
+  const portfolioFiles = [
+    path.join(PUBLIC_DIR, 'pt', 'portfolio', 'index.html'),
+    path.join(PUBLIC_DIR, 'en', 'portfolio', 'index.html')
+  ];
+  for (const file of portfolioFiles) {
+    const html = fs.readFileSync(file, 'utf8');
+    const rel = path.relative(PUBLIC_DIR, file);
+    const cards = html.match(/<article\b[^>]*data-project-card[\s\S]*?<\/article>/gi) || [];
+    assert.ok(cards.length >= 5, `${rel} expected 5 project cards`);
+    for (const card of cards) {
+      assert.ok(!/href=["']?\/(?:pt\/curriculo|en\/resume)\//i.test(card), `${rel} project card should not link Details/Demo to generic resume`);
+    }
+  }
+});
+
+test('i18n/pt.toml and i18n/en.toml define identical key sets', () => {
+  const readKeys = (p) => [...fs.readFileSync(path.resolve(p), 'utf8').matchAll(/^\[([a-z0-9_]+)\]/gm)].map((m) => m[1]).sort();
+  assert.deepEqual(readKeys('i18n/pt.toml'), readKeys('i18n/en.toml'));
+});
+
+function makeClassList(initial = '') {
+  const set = new Set(initial.split(/\s+/).filter(Boolean));
+  return {
+    add: (...cls) => cls.forEach((c) => set.add(c)),
+    remove: (...cls) => cls.forEach((c) => set.delete(c)),
+    contains: (c) => set.has(c),
+    toggle: (c, force) => {
+      if (force === undefined) {
+        if (set.has(c)) { set.delete(c); return false; }
+        set.add(c); return true;
+      }
+      if (force) set.add(c); else set.delete(c);
+      return Boolean(force);
+    }
+  };
+}
+
+function makeElement({ id = '', attrs = {}, className = '', textContent = '' } = {}) {
+  const map = new Map(Object.entries(attrs));
+  if (id) map.set('id', id);
+  const listeners = new Map();
+  return {
+    id,
+    style: {},
+    textContent,
+    value: '',
+    classList: makeClassList(className),
+    setAttribute: (k, v) => map.set(k, String(v)),
+    getAttribute: (k) => (map.has(k) ? map.get(k) : null),
+    addEventListener: (ev, fn) => {
+      if (!listeners.has(ev)) listeners.set(ev, []);
+      listeners.get(ev).push(fn);
+    },
+    click: () => (listeners.get('click') || []).forEach((fn) => fn()),
+    select: () => {},
+    appendChild: () => {},
+    removeChild: () => {}
+  };
+}
+
+function extractBodyScripts(html) {
+  const body = html.slice(html.indexOf('<body'));
+  return [...body.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]);
+}
+
+test('inline JS controls execute theme toggle, mobile menu, portfolio filter, track switcher, and copy-email', async () => {
+  // 1. Theme toggle & mobile menu on pt/index.html
+  const homeScripts = extractBodyScripts(fs.readFileSync(path.join(PUBLIC_DIR, 'pt', 'index.html'), 'utf8'));
+  const storage = new Map();
+  const rootEl = makeElement();
+  const themeBtn = makeElement({ id: 'theme-toggle' });
+  const mobileBtn = makeElement({ id: 'mobile-menu-toggle', attrs: { 'aria-expanded': 'false' } });
+  const mobileMenu = makeElement({ id: 'mobile-menu', className: 'hidden' });
+  const homeDoc = {
+    documentElement: rootEl,
+    getElementById: (id) => ({ 'theme-toggle': themeBtn, 'mobile-menu-toggle': mobileBtn, 'mobile-menu': mobileMenu }[id] || null),
+    querySelectorAll: () => []
+  };
+  for (const code of homeScripts) {
+    vm.runInNewContext(code, {
+      document: homeDoc,
+      localStorage: { setItem: (k, v) => storage.set(k, v), getItem: (k) => storage.get(k) || null },
+      navigator: {},
+      setTimeout,
+      clearTimeout
+    });
+  }
+  themeBtn.click();
+  assert.equal(rootEl.classList.contains('dark'), true);
+  assert.equal(storage.get('theme'), 'dark');
+  mobileBtn.click();
+  assert.equal(mobileMenu.classList.contains('hidden'), false);
+  assert.equal(mobileBtn.getAttribute('aria-expanded'), 'true');
+
+  // 2. Portfolio filter on pt/portfolio/index.html
+  const portfolioScripts = extractBodyScripts(fs.readFileSync(path.join(PUBLIC_DIR, 'pt', 'portfolio', 'index.html'), 'utf8'));
+  const btnAll = makeElement({ attrs: { 'data-tag': 'all', 'aria-pressed': 'true' }, className: 'portfolio-filter-btn' });
+  const btnGo = makeElement({ attrs: { 'data-tag': 'Go', 'aria-pressed': 'false' }, className: 'portfolio-filter-btn' });
+  const cardAws = makeElement({ attrs: { 'data-tags': 'AWS, Kubernetes, Terraform' } });
+  const cardGo = makeElement({ attrs: { 'data-tags': 'Go, Kubernetes, CI/CD' } });
+  const portDoc = {
+    documentElement: makeElement(),
+    getElementById: () => null,
+    querySelectorAll: (sel) => (sel === '.portfolio-filter-btn' ? [btnAll, btnGo] : sel === '[data-project-card]' ? [cardAws, cardGo] : [])
+  };
+  for (const code of portfolioScripts) {
+    vm.runInNewContext(code, { document: portDoc, localStorage: { setItem: () => {} }, navigator: {}, setTimeout, clearTimeout });
+  }
+  btnGo.click();
+  assert.equal(cardAws.classList.contains('hidden'), true);
+  assert.equal(cardGo.classList.contains('hidden'), false);
+  btnAll.click();
+  assert.equal(cardAws.classList.contains('hidden'), false);
+
+  // 3. Resume track switcher on pt/curriculo/index.html
+  const resumeScripts = extractBodyScripts(fs.readFileSync(path.join(PUBLIC_DIR, 'pt', 'curriculo', 'index.html'), 'utf8'));
+  const tabPlatform = makeElement({ attrs: { 'data-track-btn': 'platform', 'aria-selected': 'true' } });
+  const tabSre = makeElement({ attrs: { 'data-track-btn': 'sre', 'aria-selected': 'false' } });
+  const itemPlatform = makeElement({ attrs: { 'data-tracks': 'platform' } });
+  const itemSre = makeElement({ attrs: { 'data-tracks': 'sre' }, className: 'hidden' });
+  const itemAll = makeElement({ attrs: { 'data-tracks': 'all' } });
+  const resumeDoc = {
+    documentElement: makeElement(),
+    getElementById: () => null,
+    querySelectorAll: (sel) => (sel === '[data-track-btn]' ? [tabPlatform, tabSre] : sel === '[data-tracks]' ? [itemPlatform, itemSre, itemAll] : [])
+  };
+  for (const code of resumeScripts) {
+    vm.runInNewContext(code, { document: resumeDoc, localStorage: { setItem: () => {} }, navigator: {}, setTimeout, clearTimeout });
+  }
+  tabSre.click();
+  assert.equal(itemPlatform.classList.contains('hidden'), true);
+  assert.equal(itemSre.classList.contains('hidden'), false);
+  assert.equal(itemAll.classList.contains('hidden'), false);
+
+  // 4. Contact copy-email + execCommand fallback on pt/contato/index.html
+  const contactScripts = extractBodyScripts(fs.readFileSync(path.join(PUBLIC_DIR, 'pt', 'contato', 'index.html'), 'utf8'));
+  const copyBtn = makeElement({
+    id: 'copy-email-btn',
+    attrs: { 'data-email': 'contact@lazarovbonifacio.com', 'data-copied-text': 'E-mail copiado!', 'data-error-text': 'Erro' }
+  });
+  const feedbackEl = makeElement({ id: 'copy-email-feedback' });
+  let copiedViaClipboard = null;
+  const contactDoc = {
+    documentElement: makeElement(),
+    body: makeElement(),
+    getElementById: (id) => ({ 'copy-email-btn': copyBtn, 'copy-email-feedback': feedbackEl }[id] || null),
+    querySelectorAll: () => [],
+    createElement: () => makeElement(),
+    execCommand: () => true
+  };
+  for (const code of contactScripts) {
+    vm.runInNewContext(code, {
+      document: contactDoc,
+      localStorage: { setItem: () => {} },
+      navigator: { clipboard: { writeText: (t) => { copiedViaClipboard = t; return Promise.resolve(); } } },
+      setTimeout,
+      clearTimeout
+    });
+  }
+  copyBtn.click();
+  await Promise.resolve();
+  assert.equal(copiedViaClipboard, 'contact@lazarovbonifacio.com');
+  assert.equal(feedbackEl.textContent, 'E-mail copiado!');
+
+  // Fallback path without navigator.clipboard
+  const copyBtnFallback = makeElement({
+    id: 'copy-email-btn',
+    attrs: { 'data-email': 'contact@lazarovbonifacio.com', 'data-copied-text': 'E-mail copiado!', 'data-error-text': 'Erro' }
+  });
+  const feedbackFallback = makeElement({ id: 'copy-email-feedback' });
+  let execCommandCalled = false;
+  const fallbackDoc = {
+    documentElement: makeElement(),
+    body: makeElement(),
+    getElementById: (id) => ({ 'copy-email-btn': copyBtnFallback, 'copy-email-feedback': feedbackFallback }[id] || null),
+    querySelectorAll: () => [],
+    createElement: () => makeElement(),
+    execCommand: (cmd) => { execCommandCalled = cmd === 'copy'; return true; }
+  };
+  for (const code of contactScripts) {
+    vm.runInNewContext(code, {
+      document: fallbackDoc,
+      localStorage: { setItem: () => {} },
+      navigator: {},
+      setTimeout,
+      clearTimeout
+    });
+  }
+  copyBtnFallback.click();
+  assert.equal(execCommandCalled, true);
+  assert.equal(feedbackFallback.textContent, 'E-mail copiado!');
+});
