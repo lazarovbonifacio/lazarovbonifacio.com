@@ -2,6 +2,7 @@ baseURL = "https://lazarovbonifacio.com/"
 enableRobotsTXT = true
 defaultContentLanguage = "pt"
 defaultContentLanguageInSubdir = true
+disableKinds = ["taxonomy", "term", "RSS"]
 
 [markup]
   [markup.goldmark]

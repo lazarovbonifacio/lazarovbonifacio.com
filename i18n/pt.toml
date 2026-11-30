@@ -73,5 +73,32 @@ other = "Formação Acadêmica"
 [certifications_heading]
 other = "Certificações"
 
-[open_channel]
-other = "Abrir canal"
+[architecture_snapshot]
+other = "Snapshot de Arquitetura"
+
+[snapshot_status]
+other = "Produção • Ativo"
+
+[projects_showing]
+other = "Exibindo"
+
+[projects_of]
+other = "de"
+
+[projects_unit]
+other = "projetos"
+
+[featured_case]
+other = "Estudo de Caso Principal"
+
+[timezone_label]
+other = "Fuso horário"
+
+[timezone_value]
+other = "UTC-3 (Natal, BR)"
+
+[response_label]
+other = "Retorno médio"
+
+[response_value]
+other = "< 24h úteis"

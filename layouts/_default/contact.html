@@ -1,89 +1,110 @@
 {{ define "main" }}
-<section class="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
-  <div class="max-w-2xl">
-    <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
-      {{ .Title }}
-    </h1>
-    {{- with .Params.lead }}
-    <p class="mt-3 text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
-      {{ . }}
-    </p>
-    {{- end }}
-    {{- with .Params.availability }}
-    <p class="mt-4 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 font-mono text-xs font-medium text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
-      <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-      {{ . }}
-    </p>
-    {{- end }}
-  </div>
+<section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+  <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+    <div class="lg:col-span-5">
+      <h1 class="text-3xl font-extrabold tracking-tighter text-zinc-950 sm:text-5xl dark:text-zinc-50">
+        {{ .Title }}
+      </h1>
+      {{- with .Params.lead }}
+      <p class="mt-4 max-w-[65ch] text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-300">
+        {{ . }}
+      </p>
+      {{- end }}
+      {{- with .Params.availability }}
+      <p class="mt-5 inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 font-mono text-xs font-medium text-emerald-800 dark:border-emerald-400/25 dark:bg-emerald-500/10 dark:text-emerald-300">
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse motion-reduce:animate-none" aria-hidden="true"></span>
+        {{ . }}
+      </p>
+      {{- end }}
 
-  <div class="mt-10 grid gap-6 md:grid-cols-3">
-    <article class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
-      <div>
-        <div class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-sky-50 text-sky-700 dark:bg-sky-950/70 dark:text-sky-400">
-          <svg class="h-6 w-6" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-          </svg>
+      <dl class="mt-8 divide-y divide-zinc-200 border-y border-zinc-200 font-mono text-xs dark:divide-zinc-800 dark:border-zinc-800">
+        <div class="flex items-center justify-between gap-4 py-3">
+          <dt class="text-zinc-500 dark:text-zinc-400">{{ i18n "timezone_label" }}</dt>
+          <dd class="font-semibold text-zinc-900 dark:text-zinc-100">{{ i18n "timezone_value" }}</dd>
         </div>
-        <h2 class="mt-4 text-lg font-bold text-slate-900 dark:text-white">{{ .Params.channels.linkedin.title }}</h2>
-        <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{{ .Params.channels.linkedin.description }}</p>
-        <p class="mt-3 font-mono text-xs text-slate-500 dark:text-slate-400">linkedin.com/in/lazarovbonifacio</p>
-      </div>
-      <div class="mt-6">
-        <a href="{{ .Params.linkedin }}" target="_blank" rel="noopener noreferrer"
-           class="inline-flex w-full items-center justify-center rounded-lg bg-sky-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-sky-700 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400">
-          {{ .Params.channels.linkedin.cta }} &nearr;
-        </a>
-      </div>
-    </article>
+        <div class="flex items-center justify-between gap-4 py-3">
+          <dt class="text-zinc-500 dark:text-zinc-400">{{ i18n "response_label" }}</dt>
+          <dd class="font-semibold text-emerald-700 dark:text-emerald-400">{{ i18n "response_value" }}</dd>
+        </div>
+      </dl>
+    </div>
 
-    <article class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
-      <div>
-        <div class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-400">
-          <svg class="h-6 w-6" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-          </svg>
-        </div>
-        <h2 class="mt-4 text-lg font-bold text-slate-900 dark:text-white">{{ .Params.channels.whatsapp.title }}</h2>
-        <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{{ .Params.channels.whatsapp.description }}</p>
-        <p class="mt-3 font-mono text-xs text-slate-500 dark:text-slate-400">{{ .Site.Params.phone }}</p>
-      </div>
-      <div class="mt-6">
-        <a href="{{ .Params.whatsapp }}" target="_blank" rel="noopener noreferrer"
-           class="inline-flex w-full items-center justify-center rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-700 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400">
-          {{ .Params.channels.whatsapp.cta }} &nearr;
-        </a>
-      </div>
-    </article>
+    <div class="lg:col-span-7">
+      <div class="overflow-hidden rounded-2xl border border-zinc-200 bg-white divide-y divide-zinc-200 shadow-[0_20px_40px_-15px_rgba(0,0,0,0.06)] dark:border-zinc-800 dark:bg-zinc-900/80 dark:divide-zinc-800 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+        <article class="flex flex-col justify-between gap-5 p-6 sm:flex-row sm:items-center sm:p-7">
+          <div class="flex items-start gap-4">
+            <div class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-800 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100">
+              <svg class="h-5 w-5" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-base font-bold text-zinc-950 dark:text-zinc-50">{{ .Params.channels.linkedin.title }}</h2>
+              <p class="mt-1 max-w-[46ch] text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">{{ .Params.channels.linkedin.description }}</p>
+              <p class="mt-2 font-mono text-xs text-zinc-500 dark:text-zinc-400">linkedin.com/in/lazarovbonifacio</p>
+            </div>
+          </div>
+          <div class="shrink-0">
+            <a href="{{ .Params.linkedin }}" target="_blank" rel="noopener noreferrer"
+               class="inline-flex w-full items-center justify-center rounded-lg bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white transition-all duration-150 hover:bg-emerald-700 active:scale-[0.98] sm:w-auto dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400">
+              {{ .Params.channels.linkedin.cta }} &nearr;
+            </a>
+          </div>
+        </article>
 
-    <article class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
-      <div>
-        <div class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200">
-          <svg class="h-6 w-6" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="4" width="20" height="16" rx="2" />
-            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-          </svg>
-        </div>
-        <h2 class="mt-4 text-lg font-bold text-slate-900 dark:text-white">{{ .Params.channels.email.title }}</h2>
-        <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{{ .Params.channels.email.description }}</p>
-        <p class="mt-3 font-mono text-xs text-slate-500 dark:text-slate-400">{{ .Params.email }}</p>
+        <article class="flex flex-col justify-between gap-5 p-6 sm:flex-row sm:items-center sm:p-7">
+          <div class="flex items-start gap-4">
+            <div class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-800 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100">
+              <svg class="h-5 w-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-base font-bold text-zinc-950 dark:text-zinc-50">{{ .Params.channels.whatsapp.title }}</h2>
+              <p class="mt-1 max-w-[46ch] text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">{{ .Params.channels.whatsapp.description }}</p>
+              <p class="mt-2 font-mono text-xs text-zinc-500 dark:text-zinc-400">{{ .Site.Params.phone }}</p>
+            </div>
+          </div>
+          <div class="shrink-0">
+            <a href="{{ .Params.whatsapp }}" target="_blank" rel="noopener noreferrer"
+               class="inline-flex w-full items-center justify-center rounded-lg border border-zinc-300 bg-white px-4 py-2.5 text-xs font-semibold text-zinc-900 transition-all duration-150 hover:bg-zinc-100 active:scale-[0.98] sm:w-auto dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700">
+              {{ .Params.channels.whatsapp.cta }} &nearr;
+            </a>
+          </div>
+        </article>
+
+        <article class="flex flex-col justify-between gap-5 p-6 sm:flex-row sm:items-start sm:p-7">
+          <div class="flex items-start gap-4">
+            <div class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-800 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100">
+              <svg class="h-5 w-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-base font-bold text-zinc-950 dark:text-zinc-50">{{ .Params.channels.email.title }}</h2>
+              <p class="mt-1 max-w-[46ch] text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">{{ .Params.channels.email.description }}</p>
+              <p class="mt-2 font-mono text-xs text-zinc-500 dark:text-zinc-400">{{ .Params.email }}</p>
+              <p id="copy-email-feedback" role="status" aria-live="polite" class="mt-2 min-h-[1.25rem] font-mono text-xs font-medium text-emerald-700 dark:text-emerald-400"></p>
+            </div>
+          </div>
+          <div class="flex shrink-0 flex-col gap-2 sm:items-end">
+            <a href="mailto:{{ .Params.email }}"
+               class="inline-flex w-full items-center justify-center rounded-lg bg-zinc-900 px-4 py-2.5 text-xs font-semibold text-white transition-all duration-150 hover:bg-zinc-700 active:scale-[0.98] sm:w-auto dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white">
+              {{ .Params.channels.email.cta }}
+            </a>
+            <button id="copy-email-btn"
+                    type="button"
+                    data-email="{{ .Params.email }}"
+                    data-copied-text="{{ i18n "email_copied" }}"
+                    data-error-text="{{ i18n "copy_error" }}"
+                    class="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-zinc-300 bg-white px-4 py-2 font-mono text-xs font-semibold text-zinc-700 transition-all duration-150 hover:bg-zinc-100 active:scale-[0.98] sm:w-auto dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700">
+              {{ i18n "copy_email" }}
+            </button>
+          </div>
+        </article>
       </div>
-      <div class="mt-6 space-y-2.5">
-        <a href="mailto:{{ .Params.email }}"
-           class="inline-flex w-full items-center justify-center rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-700 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-white">
-          {{ .Params.channels.email.cta }}
-        </a>
-        <button id="copy-email-btn"
-                type="button"
-                data-email="{{ .Params.email }}"
-                data-copied-text="{{ i18n "email_copied" }}"
-                data-error-text="{{ i18n "copy_error" }}"
-                class="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700">
-          {{ i18n "copy_email" }}
-        </button>
-        <p id="copy-email-feedback" role="status" aria-live="polite" class="min-h-[1.25rem] text-center text-xs font-medium text-emerald-700 dark:text-emerald-400"></p>
-      </div>
-    </article>
+    </div>
   </div>
 </section>
 {{ end }}
@@ -116,6 +137,9 @@
       area.style.opacity = '0';
       document.body.appendChild(area);
       area.select();
+      if (typeof area.setSelectionRange === 'function') {
+        area.setSelectionRange(0, text.length);
+      }
       var ok = false;
       try {
         ok = document.execCommand('copy');

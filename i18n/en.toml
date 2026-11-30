@@ -73,5 +73,32 @@ other = "Education"
 [certifications_heading]
 other = "Certifications"
 
-[open_channel]
-other = "Open channel"
+[architecture_snapshot]
+other = "Architecture Snapshot"
+
+[snapshot_status]
+other = "Production • Ready"
+
+[projects_showing]
+other = "Showing"
+
+[projects_of]
+other = "of"
+
+[projects_unit]
+other = "projects"
+
+[featured_case]
+other = "Featured Case Study"
+
+[timezone_label]
+other = "Timezone"
+
+[timezone_value]
+other = "UTC-3 (Natal, BR)"
+
+[response_label]
+other = "Typical response"
+
+[response_value]
+other = "< 24 business hrs"

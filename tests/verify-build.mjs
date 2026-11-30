@@ -39,6 +39,8 @@ test('localized HTML pages include hreflang links, print-hidden header/footer, a
     const html = fs.readFileSync(file, 'utf8');
     const rel = path.relative(PUBLIC_DIR, file);
 
+    assert.ok(!/localhost:1313|livereload\.js/i.test(html), `${rel} contains dev-server localhost/livereload artifact`);
+    assert.match(html, /<link\b[^>]*rel=["']?canonical["']?[^>]*href=["']?https:\/\/lazarovbonifacio\.com\//i, `${rel} missing production canonical URL`);
     assert.match(html, /rel=["']?alternate["']?\s+hreflang=["']?pt["']?/i, `${rel} missing hreflang="pt"`);
     assert.match(html, /rel=["']?alternate["']?\s+hreflang=["']?en["']?/i, `${rel} missing hreflang="en"`);
     assert.match(html, /rel=["']?alternate["']?\s+hreflang=["']?x-default["']?/i, `${rel} missing hreflang="x-default"`);
@@ -256,8 +258,10 @@ test('all internal root-relative href links resolve to files in public/', () => 
   assert.ok(htmlFiles.length > 0, 'expected generated HTML files in public/');
 
   for (const file of htmlFiles) {
-    const html = fs.readFileSync(file, 'utf8').replace(/<script\b[\s\S]*?<\/script>/gi, '');
+    const rawHtml = fs.readFileSync(file, 'utf8');
     const rel = path.relative(PUBLIC_DIR, file);
+    assert.ok(!/localhost:1313|livereload\.js/i.test(rawHtml), `${rel} contains dev-server localhost/livereload artifact`);
+    const html = rawHtml.replace(/<script\b[\s\S]*?<\/script>/gi, '');
     const matches = [...html.matchAll(/\bhref=["']?(\/[^"'\s>]*)["']?/gi)];
 
     for (const m of matches) {
@@ -387,10 +391,23 @@ test('inline JS controls execute theme toggle, mobile menu, portfolio filter, tr
   const themeBtn = makeElement({ id: 'theme-toggle' });
   const mobileBtn = makeElement({ id: 'mobile-menu-toggle', attrs: { 'aria-expanded': 'false' } });
   const mobileMenu = makeElement({ id: 'mobile-menu', className: 'hidden' });
+  const iconOpen = makeElement({ id: 'mobile-menu-icon-open' });
+  const iconClose = makeElement({ id: 'mobile-menu-icon-close', className: 'hidden' });
+  const docListeners = new Map();
   const homeDoc = {
     documentElement: rootEl,
-    getElementById: (id) => ({ 'theme-toggle': themeBtn, 'mobile-menu-toggle': mobileBtn, 'mobile-menu': mobileMenu }[id] || null),
-    querySelectorAll: () => []
+    getElementById: (id) => ({
+      'theme-toggle': themeBtn,
+      'mobile-menu-toggle': mobileBtn,
+      'mobile-menu': mobileMenu,
+      'mobile-menu-icon-open': iconOpen,
+      'mobile-menu-icon-close': iconClose
+    }[id] || null),
+    querySelectorAll: () => [],
+    addEventListener: (ev, fn) => {
+      if (!docListeners.has(ev)) docListeners.set(ev, []);
+      docListeners.get(ev).push(fn);
+    }
   };
   for (const code of homeScripts) {
     vm.runInNewContext(code, {
@@ -407,6 +424,13 @@ test('inline JS controls execute theme toggle, mobile menu, portfolio filter, tr
   mobileBtn.click();
   assert.equal(mobileMenu.classList.contains('hidden'), false);
   assert.equal(mobileBtn.getAttribute('aria-expanded'), 'true');
+  assert.equal(iconOpen.classList.contains('hidden'), true);
+  assert.equal(iconClose.classList.contains('hidden'), false);
+  (docListeners.get('keydown') || []).forEach((fn) => fn({ key: 'Escape' }));
+  assert.equal(mobileMenu.classList.contains('hidden'), true);
+  assert.equal(mobileBtn.getAttribute('aria-expanded'), 'false');
+  assert.equal(iconOpen.classList.contains('hidden'), false);
+  assert.equal(iconClose.classList.contains('hidden'), true);
 
   // 2. Portfolio filter on pt/portfolio/index.html
   const portfolioScripts = extractBodyScripts(fs.readFileSync(path.join(PUBLIC_DIR, 'pt', 'portfolio', 'index.html'), 'utf8'));
@@ -414,19 +438,34 @@ test('inline JS controls execute theme toggle, mobile menu, portfolio filter, tr
   const btnGo = makeElement({ attrs: { 'data-tag': 'Go', 'aria-pressed': 'false' }, className: 'portfolio-filter-btn' });
   const cardAws = makeElement({ attrs: { 'data-tags': 'AWS, Kubernetes, Terraform' } });
   const cardGo = makeElement({ attrs: { 'data-tags': 'Go, Kubernetes, CI/CD' } });
+  const countEl = makeElement({ id: 'portfolio-count', attrs: { 'data-showing': 'Showing', 'data-of': 'of', 'data-unit': 'projects' } });
+  let replacedUrl = null;
   const portDoc = {
     documentElement: makeElement(),
-    getElementById: () => null,
+    getElementById: (id) => (id === 'portfolio-count' ? countEl : null),
     querySelectorAll: (sel) => (sel === '.portfolio-filter-btn' ? [btnAll, btnGo] : sel === '[data-project-card]' ? [cardAws, cardGo] : [])
   };
   for (const code of portfolioScripts) {
-    vm.runInNewContext(code, { document: portDoc, localStorage: { setItem: () => {} }, navigator: {}, setTimeout, clearTimeout });
+    vm.runInNewContext(code, {
+      document: portDoc,
+      window: {
+        location: { pathname: '/pt/portfolio/', search: '', hash: '#tag=Go' },
+        history: { replaceState: (_s, _t, url) => { replacedUrl = url; } }
+      },
+      localStorage: { setItem: () => {} },
+      navigator: {},
+      setTimeout,
+      clearTimeout
+    });
   }
-  btnGo.click();
   assert.equal(cardAws.classList.contains('hidden'), true);
   assert.equal(cardGo.classList.contains('hidden'), false);
+  assert.equal(countEl.textContent, 'Showing 1 of 2 projects');
   btnAll.click();
   assert.equal(cardAws.classList.contains('hidden'), false);
+  assert.equal(cardAws.classList.contains('card-reveal'), true);
+  assert.equal(countEl.textContent, 'Showing 2 of 2 projects');
+  assert.equal(replacedUrl, '/pt/portfolio/');
 
   // 3. Resume track switcher on pt/curriculo/index.html
   const resumeScripts = extractBodyScripts(fs.readFileSync(path.join(PUBLIC_DIR, 'pt', 'curriculo', 'index.html'), 'utf8'));
@@ -485,12 +524,16 @@ test('inline JS controls execute theme toggle, mobile menu, portfolio filter, tr
   });
   const feedbackFallback = makeElement({ id: 'copy-email-feedback' });
   let execCommandCalled = false;
+  let selectionRangeArgs = null;
   const fallbackDoc = {
     documentElement: makeElement(),
     body: makeElement(),
     getElementById: (id) => ({ 'copy-email-btn': copyBtnFallback, 'copy-email-feedback': feedbackFallback }[id] || null),
     querySelectorAll: () => [],
-    createElement: () => makeElement(),
+    createElement: () => ({
+      ...makeElement(),
+      setSelectionRange: (start, end) => { selectionRangeArgs = [start, end]; }
+    }),
     execCommand: (cmd) => { execCommandCalled = cmd === 'copy'; return true; }
   };
   for (const code of contactScripts) {
@@ -504,5 +547,6 @@ test('inline JS controls execute theme toggle, mobile menu, portfolio filter, tr
   }
   copyBtnFallback.click();
   assert.equal(execCommandCalled, true);
+  assert.deepEqual(selectionRangeArgs, [0, 'contact@lazarovbonifacio.com'.length]);
   assert.equal(feedbackFallback.textContent, 'E-mail copiado!');
 });

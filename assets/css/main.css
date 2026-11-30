@@ -8,7 +8,43 @@
   }
 
   body {
-    @apply bg-slate-50 text-slate-900 antialiased transition-colors duration-150 dark:bg-slate-950 dark:text-slate-100;
+    @apply bg-zinc-50 text-zinc-900 antialiased transition-colors duration-150 selection:bg-emerald-500/20 selection:text-emerald-900 dark:bg-zinc-950 dark:text-zinc-100 dark:selection:bg-emerald-400/20 dark:selection:text-emerald-200;
+  }
+}
+
+@layer utilities {
+  .bg-grid-blueprint {
+    background-image: radial-gradient(circle, rgba(113, 113, 122, 0.16) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .dark .bg-grid-blueprint {
+    background-image: radial-gradient(circle, rgba(161, 161, 170, 0.12) 1px, transparent 1px);
+  }
+}
+
+@keyframes card-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card-reveal {
+  animation: card-reveal 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .card-reveal {
+    animation: none;
   }
 }
 
