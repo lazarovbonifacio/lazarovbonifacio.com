@@ -253,6 +253,60 @@ test('bilingual contact pages have zero forms, direct channels, inline SVGs, and
   }
 });
 
+test('bilingual links pages render top QR code, self-permalink, and link tree to home, resume, portfolio, and socials', () => {
+  const aliasFile = path.join(PUBLIC_DIR, 'links', 'index.html');
+  assert.ok(fs.existsSync(aliasFile), 'missing /links/index.html alias');
+  assert.match(fs.readFileSync(aliasFile, 'utf8'), /\/en\/links\//i, '/links/ alias should redirect to /en/links/');
+
+  const cases = [
+    {
+      file: path.join(PUBLIC_DIR, 'pt', 'links', 'index.html'),
+      qrSrc: '/qr/links-pt.svg',
+      selfUrl: 'https://lazarovbonifacio.com/pt/links/',
+      homeHref: '/pt/',
+      resumeHref: '/pt/curriculo/',
+      portfolioHref: '/pt/portfolio/',
+      switchHref: '/en/links/',
+      switchLang: 'en'
+    },
+    {
+      file: path.join(PUBLIC_DIR, 'en', 'links', 'index.html'),
+      qrSrc: '/qr/links-en.svg',
+      selfUrl: 'https://lazarovbonifacio.com/en/links/',
+      homeHref: '/en/',
+      resumeHref: '/en/resume/',
+      portfolioHref: '/en/portfolio/',
+      switchHref: '/pt/links/',
+      switchLang: 'pt'
+    }
+  ];
+
+  for (const c of cases) {
+    assert.ok(fs.existsSync(c.file), `missing ${c.file}`);
+    const html = fs.readFileSync(c.file, 'utf8');
+    const rel = path.relative(PUBLIC_DIR, c.file);
+
+    const switchRegex = new RegExp(`href=["']?${c.switchHref}["']?[^>]*data-lang-switch=["']?${c.switchLang}["']?`, 'i');
+    assert.match(html, switchRegex, `${rel} language switcher should point to ${c.switchHref}`);
+
+    assert.ok(html.includes(c.qrSrc), `${rel} missing QR image ${c.qrSrc}`);
+    assert.ok(html.includes(c.selfUrl), `${rel} missing canonical self URL ${c.selfUrl}`);
+    const qrFile = path.join(PUBLIC_DIR, c.qrSrc.replace(/^\//, ''));
+    assert.ok(fs.existsSync(qrFile), `missing generated QR SVG ${qrFile}`);
+    const qrSvg = fs.readFileSync(qrFile, 'utf8');
+    assert.match(qrSvg, /<svg\b/i, `${c.qrSrc} must be valid SVG`);
+    assert.match(qrSvg, /#ffffff/i, `${c.qrSrc} must preserve light background for dark mode scanning`);
+
+    assert.ok(html.includes(`href=${c.homeHref}`) || html.includes(`href="${c.homeHref}"`), `${rel} missing home link ${c.homeHref}`);
+    assert.ok(html.includes(`href=${c.resumeHref}`) || html.includes(`href="${c.resumeHref}"`), `${rel} missing resume link ${c.resumeHref}`);
+    assert.ok(html.includes(`href=${c.portfolioHref}`) || html.includes(`href="${c.portfolioHref}"`), `${rel} missing portfolio link ${c.portfolioHref}`);
+    assert.match(html, /linkedin\.com\/in\/lazarovbonifacio/i, `${rel} missing LinkedIn URL`);
+    assert.match(html, /github\.com\/lazarovbonifacio/i, `${rel} missing GitHub URL`);
+    assert.match(html, /https:\/\/wa\.me\/5584988135261/i, `${rel} missing WhatsApp URL`);
+    assert.match(html, /mailto:contact@lazarovbonifacio\.com/i, `${rel} missing mailto URL`);
+  }
+});
+
 test('all internal root-relative href links resolve to files in public/', () => {
   const htmlFiles = collectHtmlFiles(PUBLIC_DIR);
   assert.ok(htmlFiles.length > 0, 'expected generated HTML files in public/');

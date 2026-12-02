@@ -9,15 +9,18 @@
 ├── .github/workflows/deploy.yml   # CI build, verification, and FTPS deploy to /domains/lazarovbonifacio.com/public_html/
 ├── assets/css/main.css            # Tailwind directives + @media print A4 / Dark Mode overrides
 ├── content/
-│   ├── pt/                        # Portuguese: _index.md, portfolio.md, curriculo.md, contato.md
-│   └── en/                        # English (default): _index.md, portfolio.md, resume.md, contact.md
+│   ├── pt/                        # Portuguese: _index.md, portfolio.md, curriculo.md, contato.md, links.md
+│   └── en/                        # English (default): _index.md, portfolio.md, resume.md, contact.md, links.md
 ├── docs/                          # Content & resume sources of truth (master.md, WEBSITE_REPOSITIONING_COPY.md)
 ├── i18n/                          # UI strings (pt.toml, en.toml)
 ├── layouts/
-│   ├── _default/                  # baseof.html, portfolio.html, resume.html, contact.html
+│   ├── _default/                  # baseof.html, portfolio.html, resume.html, contact.html, links.html
 │   ├── partials/                  # header.html (nav, theme toggle, lang switcher), footer.html
 │   └── index.html                 # Landing page template
-├── static/resume-cv/index.html    # Legacy root /resume-cv/ redirect to /en/resume/
+├── static/
+│   ├── links/index.html           # Root /links/ redirect to /en/links/
+│   ├── qr/                        # Pre-generated QR SVGs for /pt/links/ and /en/links/
+│   └── resume-cv/index.html       # Legacy root /resume-cv/ redirect to /en/resume/
 ├── tests/verify-build.mjs         # Node.js build & link integrity test suite
 ├── hugo.toml                      # Multilingual site config, menus, and author params
 ├── package.json                   # Tailwind/PostCSS devDependencies and npm scripts
@@ -58,6 +61,7 @@ All resume blocks and positioning copy trace back to [docs/master.md](docs/maste
    - Portfolio: `content/pt/portfolio.md` <-> `content/en/portfolio.md` (`translationKey: "portfolio"`)
    - Resume: `content/pt/curriculo.md` <-> `content/en/resume.md` (`translationKey: "resume"`)
    - Contact: `content/pt/contato.md` <-> `content/en/contact.md` (`translationKey: "contact"`)
+   - Links: `content/pt/links.md` <-> `content/en/links.md` (`translationKey: "links"`)
 2. Preserve `translationKey` identically across paired files so Hugo's `.Translations`, language switcher, and `hreflang` tags stay linked across localized slugs (`/pt/curriculo/` <-> `/en/resume/`).
 3. Run `hugo --minify && npm test` before committing.
 
