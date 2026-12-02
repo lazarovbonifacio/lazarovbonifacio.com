@@ -45,11 +45,11 @@ experience:
     role_sre: "Site Reliability Engineer (SRE) / Engenheiro de Plataforma Sênior"
     bullets:
       - tracks: ["all"]
-        text: "**Padronizei** o provisionamento e a governança de ambientes cloud corporativos, **alcançando 100% de conformidade CIS e bootstrapping reproduzível em mais de 10 contas cloud**, utilizando **AWS (Organizations, EKS, EC2, S3, IAM, RDS, VPC), Terraform, Terragrunt e OpenTofu**."
+        text: "**Reduzi** os gastos com EC2 em **US$ 500/mês** em ambiente produtivo e **elevei a disponibilidade da plataforma para Tier II**, ao implementar **Karpenter** e aplicar configurações avançadas em nível de provedor cloud e **Kubernetes (EKS, EC2, Terraform)**."
       - tracks: ["all"]
-        text: "**Acelerei** a cadência de entregas contínuas de aplicações em produção, **sustentando 99,9% de disponibilidade da plataforma de release**, por meio de pipelines declarativos em **GitHub Actions, GitLab CI, Bitbucket Pipelines, Helm e ArgoCD (GitOps)**."
+        text: "**Elevei** o **Apdex** do principal front-end da plataforma do cliente de **0,6 para 0,9**, trabalhando lado a lado com o time de desenvolvimento para otimizar fluxos de entrega, performance e confiabilidade em **Kubernetes** e pipelines de release."
       - tracks: ["all"]
-        text: "**Eliminei** gargalos de diagnóstico e quebras em mudanças críticas de produção, **reduzindo falhas recorrentes de pipeline em 40% e o MTTR em 35%**, ao liderar war rooms, RCAs, blameless postmortems e criar verificações determinísticas em **Go, Python, Prometheus e LGTM Stack**."
+        text: "**Liderei** o time de resposta a incidentes durante um **ataque cibernético** em produção, coordenando contenção, diagnóstico e recuperação para preservar a continuidade operacional da plataforma."
       - tracks: ["platform", "sre"]
         text: "**Fortaleci** a postura de segurança e o isolamento de workloads nos ambientes cloud dos clientes, **reduzindo a superfície de ataque em produção**, aplicando **segmentação de rede em VPC, controles de acesso em EKS, AWS Secrets Manager e IAM Least Privilege via Terraform**."
       - tracks: ["platform", "sre"]

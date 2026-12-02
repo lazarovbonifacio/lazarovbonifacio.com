@@ -45,4 +45,11 @@ projects:
     architecture: "Automated Linux environments, Docker containers, Git workflows, CI/CD pipelines, and build/test telemetry."
     impact: "Earned a repeat invitation for a second edition of the program for technical excellence and delivery reliability."
     tags: ["CI/CD", "Observability"]
+
+  - title: "Production Cloud Modernization & Resilience — Kuberlink"
+    subtitle: "EKS, Karpenter, Security Hardening & Incident Response"
+    summary: "Need to elevate production platform availability, reduce compute waste, and protect client workloads against critical production incidents and cyberattacks."
+    architecture: "Implemented Karpenter on Amazon EKS with cloud-provider tuning via Terraform, optimized release pipelines alongside development squads, and enforced VPC network segmentation, AWS Secrets Manager, and least-privilege IAM."
+    impact: "Elevated platform availability to Tier II while cutting EC2 spend by $500/mo, improved main front-end Apdex from 0.6 to 0.9, and led containment and recovery during a production cyberattack."
+    tags: ["AWS", "Kubernetes", "Terraform", "CI/CD", "Observability"]
 ---

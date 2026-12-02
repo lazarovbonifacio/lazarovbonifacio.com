@@ -47,11 +47,11 @@ experience:
     role_sre: "Senior Site Reliability / Platform Engineer"
     bullets:
       - tracks: ["all"]
-        text: "**Standardized** enterprise cloud provisioning and multi-account governance, **achieving 100% CIS compliance and reproducible environment bootstrapping across 10+ cloud accounts**, using **AWS (Organizations, EKS, EC2, S3, IAM, RDS, VPC), Terraform, Terragrunt, and OpenTofu**."
+        text: "**Reduced** production EC2 spending by **$500/month** and **elevated platform availability to Tier II**, by implementing **Karpenter** and applying cloud-provider and **Kubernetes (EKS, EC2, Terraform)** configurations."
       - tracks: ["all"]
-        text: "**Accelerated** continuous production release cadences, **sustaining 99.9% delivery platform availability**, through declarative pipelines built with **GitHub Actions, GitLab CI, Bitbucket Pipelines, Helm, and ArgoCD (GitOps)**."
+        text: "**Improved** the **Apdex** score of the client's main platform front-end from **0.6 to 0.9**, working side by side with the development team to optimize delivery workflows, performance, and reliability across **Kubernetes** and release pipelines."
       - tracks: ["all"]
-        text: "**Eliminated** diagnostic bottlenecks and breaking production changes, **reducing recurring pipeline failures by 40% and cutting MTTR by 35%**, by leading on-call incident response, RCAs, blameless postmortems, and building deterministic preflight checks in **Go, Python, Prometheus, and the LGTM Stack**."
+        text: "**Led** the incident response team during a **cyberattack** in production, coordinating containment, diagnostics, and recovery to preserve platform operational continuity."
       - tracks: ["platform", "sre"]
         text: "**Strengthened** security posture and workload isolation across client cloud environments, **reducing the production attack surface**, by enforcing **VPC network segmentation, EKS access controls, AWS Secrets Manager, and least-privilege IAM via Terraform**."
       - tracks: ["platform", "sre"]
