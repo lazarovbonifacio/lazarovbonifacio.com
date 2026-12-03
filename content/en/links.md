@@ -4,7 +4,7 @@ layout: "links"
 translationKey: "links"
 slug: "links"
 description: "Quick links and QR Code for Lazaro V. Bonifacio: Home, Resume, Portfolio, and Socials."
-role: "Senior Platform, Cloud, DevOps & SRE Engineer"
+role: "Platform, Cloud, DevOps & SRE Engineer"
 qr_alt: "QR Code to open this links page"
 qr_hint: "Scan to open this page"
 

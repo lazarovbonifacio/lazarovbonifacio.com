@@ -1,12 +1,12 @@
 ---
 title: "Home"
 translationKey: "home"
-description: "Lázaro V. Bonifácio — Senior Platform, Cloud, DevOps & SRE Engineer specializing in Kubernetes (EKS), multi-account AWS architectures, GitOps (ArgoCD), FinOps optimization, and Go tooling."
+description: "Lázaro V. Bonifácio — Platform, Cloud, DevOps & SRE Engineer specializing in Kubernetes (EKS), multi-account AWS architectures, GitOps (ArgoCD), FinOps optimization, and Go tooling."
 
 hero:
-  badge: "Available 100% Remote (Global) | Relocation to Europe"
+  badge: "Remote: Global ; Hybrid: in Natal ; Possible relocation"
   title: "Lázaro V. Bonifácio"
-  subtitle: "Senior Platform Engineer | DevOps • Cloud • SRE"
+  subtitle: "Platform Engineer | DevOps • Cloud • SRE"
   tagline: "Kubernetes (EKS) • AWS Multi-Account • Terraform/Terragrunt • ArgoCD • LGTM/OTel • Go & Python"
   pitch: "I engineer production-grade cloud platforms that eliminate delivery friction. Combining hands-on expertise in Kubernetes, multi-account AWS architectures, and Infrastructure as Code with aggressive FinOps and custom Go tooling, I empower engineering squads to ship software faster and more reliably."
 
@@ -56,7 +56,7 @@ stack_groups:
 about:
   title: "About Me"
   paragraphs:
-    - "I am a Senior Platform, Cloud, DevOps & SRE Engineer with 6+ years across IT Systems & Infrastructure, including 4+ years dedicated to AWS Cloud Infrastructure, Kubernetes, and Platform Engineering."
+    - "I am a Platform, Cloud, DevOps & SRE Engineer with 6+ years across IT Systems & Infrastructure, including 4+ years dedicated to AWS Cloud Infrastructure, Kubernetes, and Platform Engineering."
     - "My journey began in deep infrastructure troubleshooting and Linux systems administration, evolving into operating high-traffic Kubernetes platforms for Claro Telecom's digital services (via Akross) and leading multi-account cloud modernization engagements at Kuberlink (AWS/GCP partner)."
     - "I treat internal platforms as products: measuring success by developer deployment frequency, system reliability (SLIs/SLOs), and cloud unit economics. I code in Go and Python, automate with Terraform, Terragrunt, and OpenTofu, orchestrate with Kubernetes and ArgoCD, and observe with the LGTM stack."
 ---

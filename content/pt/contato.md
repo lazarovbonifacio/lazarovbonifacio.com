@@ -4,7 +4,7 @@ layout: "contact"
 translationKey: "contact"
 slug: "contato"
 description: "Canais diretos para falar com Lázaro V. Bonifácio: LinkedIn, WhatsApp e E-mail."
-lead: "Sem formulários lentos ou caixas de entrada perdidas. Escolha o canal mais direto para discutir posições Sênior em Plataforma, Cloud, DevOps ou SRE, consultoria ou projetos open-source."
+lead: "Sem formulários lentos ou caixas de entrada perdidas. Escolha o canal mais direto para discutir posições em Plataforma, Cloud, DevOps ou SRE, consultoria ou projetos open-source."
 availability: "Natal, RN, Brasil • Disponível 100% Remoto (Brasil, EUA & Global)"
 
 linkedin: "https://www.linkedin.com/in/lazarovbonifacio/"

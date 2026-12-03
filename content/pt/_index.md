@@ -1,12 +1,12 @@
 ---
 title: "Início"
 translationKey: "home"
-description: "Lázaro V. Bonifácio — Engenheiro de Plataforma, Cloud, DevOps e SRE Sênior especialista em Kubernetes (EKS), AWS multi-account, GitOps (ArgoCD), FinOps e automação em Go."
+description: "Lázaro V. Bonifácio — Engenheiro de Plataforma, Cloud, DevOps e SRE especialista em Kubernetes (EKS), AWS multi-account, GitOps (ArgoCD), FinOps e automação em Go."
 
 hero:
-  badge: "Disponível para atuação Remota (Global) e Realocação"
+  badge: "Remoto: Global ; Híbrido em Natal ; Possível realocação"
   title: "Lázaro V. Bonifácio"
-  subtitle: "Engenheiro de Plataforma Sênior | DevOps • Cloud • SRE"
+  subtitle: "Engenheiro de Plataforma | DevOps • Cloud • SRE"
   tagline: "Kubernetes (EKS) • AWS Multi-Account • Terraform/Terragrunt • ArgoCD • LGTM/OTel • Go & Python"
   pitch: "Projeto e opero plataformas cloud resilientes que eliminam atrito de entrega. Combinando arquitetura AWS multi-account, Kubernetes em larga escala e Infraestrutura como Código com FinOps agressivo e ferramentas determinísticas em Go, habilito times de engenharia a entregar software mais rápido e com maior confiabilidade."
 
@@ -56,7 +56,7 @@ stack_groups:
 about:
   title: "Sobre Mim"
   paragraphs:
-    - "Sou Engenheiro de Plataforma, Cloud, DevOps e SRE Sênior com mais de 6 anos de experiência em Sistemas e Infraestrutura de TI, incluindo mais de 4 anos dedicados a AWS, Kubernetes e Engenharia de Plataforma."
+    - "Sou Engenheiro de Plataforma, Cloud, DevOps e SRE com mais de 6 anos de experiência em Sistemas e Infraestrutura de TI, incluindo mais de 4 anos dedicados a AWS, Kubernetes e Engenharia de Plataforma."
     - "Minha trajetória começou no diagnóstico profundo de infraestrutura crítica e administração Linux, evoluindo para a sustentação de clusters Kubernetes de alto tráfego para serviços digitais da Claro Telecom (via Akross) e consultoria de modernização cloud multi-account na Kuberlink (parceira AWS/GCP)."
     - "Trato plataformas internas como produtos: meço sucesso pela frequência de deploy das equipes, confiabilidade dos sistemas (SLIs/SLOs) e eficiência financeira em nuvem. Desenvolvo em Go e Python, automatizo com Terraform/Terragrunt/OpenTofu, orquestro com Kubernetes e ArgoCD e observo com a stack LGTM."
 ---

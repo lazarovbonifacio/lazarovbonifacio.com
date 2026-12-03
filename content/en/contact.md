@@ -4,7 +4,7 @@ layout: "contact"
 translationKey: "contact"
 slug: "contact"
 description: "Direct communication channels for Lazaro V. Bonifacio: LinkedIn, WhatsApp, and Email."
-lead: "No slow contact forms or black-box submissions. Reach out directly to discuss Senior Platform, Cloud, DevOps, or SRE roles, advisory work, or open-source engineering."
+lead: "No slow contact forms or black-box submissions. Reach out directly to discuss Platform, Cloud, DevOps, or SRE roles, advisory work, or open-source engineering."
 availability: "Natal, Brazil • Available 100% Remote (US & Global)"
 
 linkedin: "https://www.linkedin.com/in/lazarovbonifacio/"

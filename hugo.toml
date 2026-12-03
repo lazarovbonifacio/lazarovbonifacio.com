@@ -28,9 +28,9 @@ disableKinds = ["taxonomy", "term", "RSS"]
     languageName = "Português"
     languageCode = "pt-BR"
     weight = 2
-    title = "Lázaro V. Bonifácio | Engenheiro de Plataforma, Cloud, DevOps & SRE Sênior"
+    title = "Lázaro V. Bonifácio | Engenheiro de Plataforma, Cloud, DevOps & SRE"
     [languages.pt.params]
-      description = "Engenheiro de Plataforma, Cloud, DevOps e SRE Sênior especialista em Kubernetes (EKS), AWS multi-account, Terraform/Terragrunt, GitOps (ArgoCD), Observabilidade (LGTM/OTel), FinOps e ferramentas em Go."
+      description = "Engenheiro de Plataforma, Cloud, DevOps e SRE especialista em Kubernetes (EKS), AWS multi-account, Terraform/Terragrunt, GitOps (ArgoCD), Observabilidade (LGTM/OTel), FinOps e ferramentas em Go."
       location = "Natal, RN, Brasil (Remoto / Híbrido)"
     [[languages.pt.menus.main]]
       name = "Início"
@@ -54,9 +54,9 @@ disableKinds = ["taxonomy", "term", "RSS"]
     languageName = "English"
     languageCode = "en-US"
     weight = 1
-    title = "Lázaro V. Bonifácio | Senior Platform, Cloud, DevOps & SRE Engineer"
+    title = "Lázaro V. Bonifácio | Platform, Cloud, DevOps & SRE Engineer"
     [languages.en.params]
-      description = "Senior Platform, Cloud, DevOps, and SRE Engineer specializing in Kubernetes (EKS), multi-account AWS architectures, Terraform/Terragrunt, GitOps (ArgoCD), Observability (LGTM/OTel), FinOps, and custom Go tooling."
+      description = "Platform, Cloud, DevOps, and SRE Engineer specializing in Kubernetes (EKS), multi-account AWS architectures, Terraform/Terragrunt, GitOps (ArgoCD), Observability (LGTM/OTel), FinOps, and custom Go tooling."
       location = "Natal, Brazil (Remote — US / Global)"
     [[languages.en.menus.main]]
       name = "Home"

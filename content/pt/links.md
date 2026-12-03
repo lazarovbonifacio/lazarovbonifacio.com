@@ -4,7 +4,7 @@ layout: "links"
 translationKey: "links"
 slug: "links"
 description: "Links rápidos e QR Code de Lázaro V. Bonifácio: Home, Currículo, Portfólio e Redes Sociais."
-role: "Engenheiro de Plataforma, Cloud, DevOps & SRE Sênior"
+role: "Engenheiro de Plataforma, Cloud, DevOps & SRE"
 qr_alt: "QR Code para abrir esta página de links"
 qr_hint: "Escaneie para abrir esta página"
 

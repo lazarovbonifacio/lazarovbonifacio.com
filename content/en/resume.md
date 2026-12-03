@@ -5,7 +5,7 @@ translationKey: "resume"
 slug: "resume"
 aliases:
   - "/resume-cv/"
-description: "Harvard-model ATS Resume of Lazaro Bonifacio — Senior Platform, Cloud, DevOps & SRE Engineer."
+description: "Harvard-model ATS Resume of Lazaro Bonifacio — Platform, Cloud, DevOps & SRE Engineer."
 
 profile:
   name: "Lazaro Bonifacio"
@@ -18,11 +18,11 @@ profile:
 
 tracks:
   platform:
-    headline: "Senior Platform Engineer | AWS • Kubernetes (EKS) • Terraform/Terragrunt • GitOps (ArgoCD) • Go & Python"
-    summary: "Senior Platform Engineer with 6+ years of experience across IT Systems & Infrastructure, including 4+ years dedicated to Platform Engineering, Kubernetes, and AWS Cloud Infrastructure. Proven track record of building GitOps-driven Internal Developer Platforms (Backstage, ArgoCD, reusable Helm charts), architecting multi-account AWS landing zones (Terraform, Terragrunt, OpenTofu), authoring custom platform tooling in Go and Python, and driving FinOps efficiency (cutting EC2 compute costs by 32% via Karpenter/Spot and slashing deployment lead times from 2 days to under 30 minutes)."
+    headline: "Platform Engineer | AWS • Kubernetes (EKS) • Terraform/Terragrunt • GitOps (ArgoCD) • Go & Python"
+    summary: "Platform Engineer with 6+ years of experience across IT Systems & Infrastructure, including 4+ years dedicated to Platform Engineering, Kubernetes, and AWS Cloud Infrastructure. Proven track record of building GitOps-driven Internal Developer Platforms (Backstage, ArgoCD, reusable Helm charts), architecting multi-account AWS landing zones (Terraform, Terragrunt, OpenTofu), authoring custom platform tooling in Go and Python, and driving FinOps efficiency (cutting EC2 compute costs by 32% via Karpenter/Spot and slashing deployment lead times from 2 days to under 30 minutes)."
   sre:
-    headline: "Senior Site Reliability Engineer (SRE) | Kubernetes • AWS • Observability (LGTM/OTel) • Go • Terraform"
-    summary: "Senior Site Reliability Engineer (SRE) with 6+ years of experience across IT Systems & Infrastructure, including 4+ years dedicated to SRE, Platform Engineering, Kubernetes (EKS), and AWS. Proven track record in capacity planning, full-stack observability (Prometheus, Grafana, LGTM Stack, OpenTelemetry, ELK, Zabbix), and leading on-call incident response and blameless postmortems — cutting recurring pipeline failures by 40%, MTTR by 35%, and EC2 compute spend by 32% via Karpenter and Spot fleets. Deep hands-on expertise in eliminating operational toil with Go, Python, Terraform/Terragrunt, and GitOps (ArgoCD)."
+    headline: "Site Reliability Engineer (SRE) | Kubernetes • AWS • Observability (LGTM/OTel) • Go • Terraform"
+    summary: "Site Reliability Engineer (SRE) with 6+ years of experience across IT Systems & Infrastructure, including 4+ years dedicated to SRE, Platform Engineering, Kubernetes (EKS), and AWS. Proven track record in capacity planning, full-stack observability (Prometheus, Grafana, LGTM Stack, OpenTelemetry, ELK, Zabbix), and leading on-call incident response and blameless postmortems — cutting recurring pipeline failures by 40%, MTTR by 35%, and EC2 compute spend by 32% via Karpenter and Spot fleets. Deep hands-on expertise in eliminating operational toil with Go, Python, Terraform/Terragrunt, and GitOps (ArgoCD)."
 
 skills:
   - tracks: ["all"]
