@@ -111,9 +111,9 @@ test('bilingual landing pages render positioning, 4 pillars, highlights, CTAs, a
     const pillarCount = (html.match(/data-pillar-card/g) || []).length;
     assert.equal(pillarCount, 4, `${rel} expected 4 core value pillars, got ${pillarCount}`);
 
-    assert.match(html, /32%/, `${rel} missing 32% EC2 savings metric`);
+    assert.match(html, /40%/, `${rel} missing 40% EC2 savings metric`);
     assert.match(html, /35%/, `${rel} missing 35% MTTR metric`);
-    assert.match(html, /100% CIS/i, `${rel} missing 100% CIS compliance metric`);
+    assert.match(html, /200k/i, `${rel} missing 200k concurrent users metric`);
     assert.match(html, /Claro Telecom/i, `${rel} missing biography context`);
 
     assert.ok(html.includes(c.portfolioHref), `${rel} missing portfolio CTA ${c.portfolioHref}`);
@@ -170,7 +170,7 @@ test('bilingual portfolio pages render real projects, tag filters, and cross-lan
     }
 
     assert.match(html, /https:\/\/github\.com\/lazarovbonifacio\/enterprise-aws-blueprint/i, `${rel} missing enterprise-aws-blueprint link`);
-    assert.match(html, /https:\/\/github\.com\/lazarovbonifacio\/devops-prefight-mcp/i, `${rel} missing devops-prefight-mcp link`);
+    assert.match(html, /https:\/\/github\.com\/lazarovbonifacio\/devops-preflight-mcp/i, `${rel} missing devops-preflight-mcp link`);
   }
 });
 
