@@ -49,6 +49,8 @@ test('localized HTML pages include hreflang links, print-hidden header/footer, a
     assert.ok(headerMatch, `${rel} missing <header>`);
     assert.match(headerMatch[0], /(?:print:hidden|no-print)/, `${rel} header missing print:hidden/no-print`);
     assert.match(headerMatch[0], /data-lang-switch/, `${rel} header missing data-lang-switch`);
+    assert.match(headerMatch[0], /data-lang-switch[^>]*>[\s\S]*?>EN<[\s\S]*?>PT<[\s\S]*?<\/a>/i, `${rel} language toggle must keep EN before PT`);
+    assert.ok(!/rounded-full\s+bg-emerald-/.test(headerMatch[0]), `${rel} header should not render active green dot`);
     assert.match(headerMatch[0], /id=["']?theme-toggle["']?/, `${rel} header missing #theme-toggle`);
 
     const footerMatch = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/i);

@@ -12,41 +12,27 @@
         <a href="{{ .URL }}"
            class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-all duration-150 active:scale-[0.98] {{ if $isActive }}border border-zinc-200 bg-white text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-50{{ else }}border border-transparent text-zinc-600 hover:bg-zinc-200/60 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/70 dark:hover:text-zinc-100{{ end }}"
            {{- if $isActive }} aria-current="page"{{- end }}>
-          {{- if $isActive }}
-          <span class="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
-          {{- end }}
           {{ .Name }}
         </a>
       {{- end }}
     </nav>
 
     <div class="flex items-center gap-2">
-      <div class="flex items-center rounded-lg border border-zinc-200 bg-zinc-100/90 p-0.5 font-mono text-xs font-semibold dark:border-zinc-800 dark:bg-zinc-900" aria-label="{{ i18n "lang_switch" }}">
-        <span class="rounded-md bg-white px-2 py-1 text-zinc-900 shadow-sm dark:bg-zinc-800 dark:text-zinc-50" aria-current="true">
-          {{ upper .Language.Lang }}
-        </span>
-        {{- if .Translations }}
-          {{- range .Translations }}
-          <a href="{{ .RelPermalink }}"
-             data-lang-switch="{{ .Language.Lang }}"
-             hreflang="{{ .Language.Lang }}"
-             class="rounded-md px-2 py-1 text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100">
-            {{ upper .Language.Lang }}
-          </a>
-          {{- end }}
-        {{- else }}
-          {{- range .Site.Languages }}
-            {{- if ne .Lang $current.Language.Lang }}
-            <a href="/{{ .Lang }}/"
-               data-lang-switch="{{ .Lang }}"
-               hreflang="{{ .Lang }}"
-               class="rounded-md px-2 py-1 text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100">
-              {{ upper .Lang }}
-            </a>
-            {{- end }}
-          {{- end }}
+      {{- $targetLang := cond (eq .Language.Lang "en") "pt" "en" -}}
+      {{- $targetUrl := printf "/%s/" $targetLang -}}
+      {{- with index (where .Translations "Language.Lang" $targetLang) 0 -}}
+        {{- $targetUrl = .RelPermalink -}}
+      {{- end -}}
+      <a href="{{ $targetUrl }}"
+         data-lang-switch="{{ $targetLang }}"
+         hreflang="{{ $targetLang }}"
+         aria-label="{{ i18n "lang_switch" }}"
+         class="flex items-center rounded-lg border border-zinc-200 bg-zinc-100/90 p-0.5 font-mono text-xs font-semibold transition-colors hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700">
+        {{- range slice "en" "pt" }}
+          {{- $isCurrent := eq $current.Language.Lang . -}}
+        <span class="rounded-md px-2 py-1 transition-colors {{ if $isCurrent }}bg-white text-zinc-900 shadow-sm dark:bg-zinc-800 dark:text-zinc-50{{ else }}text-zinc-500 dark:text-zinc-400{{ end }}"{{ if $isCurrent }} aria-current="true"{{ end }}>{{ upper . }}</span>
         {{- end }}
-      </div>
+      </a>
 
       <button id="theme-toggle"
               type="button"
@@ -88,9 +74,6 @@
            class="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium transition-colors {{ if $isActive }}bg-zinc-900 text-white dark:bg-zinc-800 dark:text-zinc-50{{ else }}text-zinc-600 hover:bg-zinc-200/60 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100{{ end }}"
            {{- if $isActive }} aria-current="page"{{- end }}>
           <span>{{ .Name }}</span>
-          {{- if $isActive }}
-          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
-          {{- end }}
         </a>
       {{- end }}
     </div>
