@@ -8,10 +8,10 @@ lead: "Projetos reais de arquitetura cloud, plataformas internas de desenvolvedo
 
 projects:
   - title: "Enterprise AWS Blueprint"
-    subtitle: "Landing Zone AWS Multi-Account, EKS, Karpenter & KEDA"
-    summary: "Contas AWS monolíticas com desperdício de computação e escalabilidade lenta sob picos repentinos de tráfego."
-    architecture: "Topologia multi-account com AWS Organizations, padrões DRY em Terraform/Terragrunt, Amazon EKS com provisionamento just-in-time via Karpenter e autoscaling orientado a eventos com KEDA, além de telemetria Prometheus."
-    impact: "Redução da capacidade ociosa simulada de computação em até 40% com resposta de autoscaling abaixo de 1 minuto."
+    subtitle: "Multi-Account AWS Landing Zone, EKS, Organizations and SCP"
+    summary: "Production-grade, DRY Infrastructure-as-Code (OpenTofu + Terragrunt) blueprint for multi-account with AWS Organizations, Service Control Policies (SCPs), hub-and-spoke networking, and Amazon EKS clusters with Managed Node Groups and native EKS addons."
+    architecture: "Multi-account topology via AWS Organizations and modular Terraform/Terragrunt DRY patterns, Amazon EKS, Hub-and-Spoke Networking, Amazon EKS + Managed Node Groups, Security & Compliance"
+    impact: "Reduced simulated idle compute capacity by up to 40% with sub-minute autoscaling response."
     tags: ["AWS", "Kubernetes", "Terraform", "CI/CD", "Observability"]
     repo_url: "https://github.com/lazarovbonifacio/enterprise-aws-blueprint"
 

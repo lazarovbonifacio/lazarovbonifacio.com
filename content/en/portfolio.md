@@ -8,11 +8,14 @@ lead: "Real-world engineering projects spanning multi-account AWS landing zones,
 
 projects:
   - title: "Enterprise AWS Blueprint"
-    subtitle: "Multi-Account AWS Landing Zone, EKS, Karpenter & KEDA"
-    summary: "Monolithic AWS accounts, uncontrolled EC2 compute expenditure, and slow cluster autoscaling during sudden traffic spikes."
-    architecture: "Multi-account topology via AWS Organizations and modular Terraform/Terragrunt DRY patterns, Amazon EKS with Karpenter JIT node provisioning, KEDA event-driven scaling, and Prometheus telemetry."
-    impact: "Reduced simulated idle compute capacity by up to 40% with sub-minute autoscaling response."
-    tags: ["AWS", "Kubernetes", "Terraform", "CI/CD", "Observability"]
+    subtitle: "Multi-Account AWS Landing Zone, EKS, Organizations and SCP"
+    summary: "Production-grade, DRY Infrastructure-as-Code (OpenTofu + Terragrunt) blueprint for a 6-account AWS Landing Zone with AWS Organizations, Service Control Policies (SCPs), hub-and-spoke networking, Amazon EKS
+    clusters with Managed Node Groups and hybrid native addons, and Ansible wave-based orchestration."
+    architecture: "6-account AWS Organizations topology (management, security, shared-services, network, workload-dev, workload-prod) with OUs, SCPs, and cross-account assume_role isolation; DRY OpenTofu/Terragrunt
+    (live/root.hcl + live/_envcommon/); Hub-and-Spoke Networking (Multi-AZ VPCs, Transit Gateway via AWS RAM, Site-to-Site VPN); Amazon EKS with Managed Node Groups (IMDSv2 + encrypted EBS) and before/post-compute addons;
+    Security & Compliance (Trivy CIS scanning, KMS-encrypted S3 remote state, DR plan, and Ansible wave orchestration)."
+    impact: "Eliminates multi-account IaC boilerplate via DRY Terragrunt patterns, enforces CIS/IMDSv2/SCP guardrails by default, and supports full end-to-end local simulation via Floci + remote S3 state in ~5 minutes."
+    tags: ["AWS", "Kubernetes", "OpenTofu", "Terragrunt", "Ansible", "CI/CD", "Security"]
     repo_url: "https://github.com/lazarovbonifacio/enterprise-aws-blueprint"
 
   - title: "DevOps Preflight MCP"
