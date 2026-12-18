@@ -127,6 +127,13 @@ test('bilingual landing pages render positioning, 4 pillars, highlights, CTAs, a
 });
 
 test('bilingual portfolio pages render real projects, tag filters, and cross-language switcher', () => {
+  const expectedProjects = [
+    'Enterprise AWS Blueprint',
+    'DevOps Preflight MCP',
+    'Valinor Multi-Cloud Platform',
+    'Simple Machine'
+  ];
+
   const cases = [
     {
       file: path.join(PUBLIC_DIR, 'pt', 'portfolio', 'index.html'),
@@ -140,14 +147,6 @@ test('bilingual portfolio pages render real projects, tag filters, and cross-lan
     }
   ];
 
-  const expectedProjects = [
-    'Enterprise AWS Blueprint',
-    'DevOps Preflight MCP',
-    'Valinor Multi-Cloud Platform',
-    'Simple Machine',
-    'Projeto Asus Brasil — IMD/UFRN'
-  ];
-
   const requiredTags = ['Kubernetes', 'Terraform', 'Go', 'AWS', 'CI/CD', 'Observability'];
 
   for (const c of cases) {
@@ -158,8 +157,11 @@ test('bilingual portfolio pages render real projects, tag filters, and cross-lan
     const switchRegex = new RegExp(`href=["']?${c.switchHref}["']?[^>]*data-lang-switch=["']?${c.switchLang}["']?`, 'i');
     assert.match(html, switchRegex, `${rel} language switcher should point to ${c.switchHref}`);
 
-    const cards = html.match(/data-project-card/g) || [];
-    assert.ok(cards.length >= 5, `${rel} expected at least 5 project cards, got ${cards.length}`);
+    const cards = html.match(/<article\b[^>]*data-project-card[\s\S]*?<\/article>/gi) || [];
+    assert.ok(cards.length >= expectedProjects.length, `${rel} expected at least ${expectedProjects.length} project cards, got ${cards.length}`);
+
+    const hasFeaturedCard = cards.some((card) => /md:col-span-2/.test(card));
+    assert.equal(hasFeaturedCard, cards.length % 2 === 1, `${rel} featured card (md:col-span-2) must render only when project count is odd`);
 
     for (const title of expectedProjects) {
       assert.ok(html.includes(title), `${rel} missing project "${title}"`);
@@ -382,7 +384,7 @@ test('portfolio project cards do not point Details/Demo links to generic resume 
     const html = fs.readFileSync(file, 'utf8');
     const rel = path.relative(PUBLIC_DIR, file);
     const cards = html.match(/<article\b[^>]*data-project-card[\s\S]*?<\/article>/gi) || [];
-    assert.ok(cards.length >= 5, `${rel} expected 5 project cards`);
+    assert.ok(cards.length >= 4, `${rel} expected at least 4 project cards, got ${cards.length}`);
     for (const card of cards) {
       assert.ok(!/href=["']?\/(?:pt\/curriculo|en\/resume)\//i.test(card), `${rel} project card should not link Details/Demo to generic resume`);
     }

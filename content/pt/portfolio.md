@@ -38,18 +38,4 @@ projects:
     impact: "Redução de 80% no tempo de setup de novos engenheiros e eliminação completa de drift de configuração local."
     tags: ["Terraform", "CI/CD"]
     repo_url: "https://github.com/lazarovbonifacio/simple_machine"
-
-  - title: "Projeto Asus Brasil — IMD/UFRN"
-    subtitle: "Engenheiro DevOps em Pesquisa & Desenvolvimento (Edições 2019 e 2025)"
-    summary: "Necessidade de ambientes padronizados de integração contínua, testes automatizados e entrega confiável para times de P&D."
-    architecture: "Automação de ambientes Linux, containers Docker, fluxos Git e pipelines em GitLab CI para integração e validação contínua."
-    impact: "Convidado a retornar para a edição de 2025 pelo desempenho técnico na edição de 2019."
-    tags: ["CI/CD", "Observability"]
-
-  - title: "Modernização Cloud & Resiliência em Produção — Kuberlink"
-    subtitle: "EKS, Karpenter, Hardening de Segurança, Agentes de IA & Resposta a Incidentes"
-    summary: "Necessidade de elevar a disponibilidade em produção, reduzir custos de computação, centralizar observabilidade e proteger workloads multi-account contra incidentes críticos e ataques cibernéticos."
-    architecture: "Arquitetura redundante multi-AZ com failover automático via Karpenter, Terraform e AWS (EKS, ECS, EC2, RDS, Lambda, OpenSearch); logs com Grafana Loki e testes de DR/restore em AWS Organizations/Control Tower/Transit Gateway; segmentação de VPC, Secrets Manager e IAM Least Privilege; além de Gemini Enterprise Agent para relatórios semanais automatizados."
-    impact: "99,95% de disponibilidade com redução de US$ 2.000/mês em EC2, queda de 35% no MTTR, melhoria do Apdex de 0,6 para 0,9 e contenção de ataque cibernético em 8 horas."
-    tags: ["AWS", "Kubernetes", "Terraform", "CI/CD", "Observability"]
 ---
