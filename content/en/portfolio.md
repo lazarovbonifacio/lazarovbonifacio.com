@@ -9,8 +9,7 @@ lead: "Real-world engineering projects spanning multi-account AWS landing zones,
 projects:
   - title: "Enterprise AWS Blueprint"
     subtitle: "Multi-Account AWS Landing Zone, EKS, Organizations and SCP"
-    summary: "Production-grade, DRY Infrastructure-as-Code (OpenTofu + Terragrunt) blueprint for a 6-account AWS Landing Zone with AWS Organizations, Service Control Policies (SCPs), hub-and-spoke networking, Amazon EKS
-    clusters with Managed Node Groups and hybrid native addons, and Ansible wave-based orchestration."
+    summary: "Production-grade, DRY Infrastructure-as-Code (OpenTofu + Terragrunt) blueprint for a 6-account AWS Landing Zone with AWS Organizations, Service Control Policies (SCPs), hub-and-spoke networking, Amazon EKS clusters with Managed Node Groups and hybrid native addons, and Ansible wave-based orchestration."
     architecture: "6-account AWS Organizations topology (management, security, shared-services, network, workload-dev, workload-prod) with OUs, SCPs, and cross-account assume_role isolation; DRY OpenTofu/Terragrunt
     (live/root.hcl + live/_envcommon/); Hub-and-Spoke Networking (Multi-AZ VPCs, Transit Gateway via AWS RAM, Site-to-Site VPN); Amazon EKS with Managed Node Groups (IMDSv2 + encrypted EBS) and before/post-compute addons;
     Security & Compliance (Trivy CIS scanning, KMS-encrypted S3 remote state, DR plan, and Ansible wave orchestration)."
@@ -28,11 +27,12 @@ projects:
 
   - title: "Valinor Multi-Cloud Platform"
     subtitle: "Multi-Cloud Landing Zone & Internal Developer Platform (IDP)"
-    summary: "Multi-cloud sprawl, fragmented governance, and high developer cognitive load on Day-0 provisioning."
-    architecture: "Day-0 multi-cloud (AWS/OCI) landing zones via OpenTofu and Terragrunt built with structured agentic workflows, paired with a centralized Platform Hub running Backstage IDP, Keycloak SSO, ArgoCD GitOps, and centralized observability."
-    impact: "100% automated Day-0 provisioning and 80% faster new microservice onboarding and scaffolding in lab benchmarks."
-    tags: ["Kubernetes", "Terraform", "CI/CD", "Observability"]
-    repo_url: "https://github.com/lazarovbonifacio/valinor-infra"
+    summary: "Multi-cloud sprawl, fragmented governance across providers, lack of FinOps guardrails on ephemeral environments, and high developer cognitive load on Day-0."
+    architecture: "Multi-cloud landing zones (AWS, GCP, Azure, and OCI) built with OpenTofu and DRY Terragrunt, integrated into a Hub-and-Spoke Kubernetes Platform Hub running the Valinor Portal (Go), Keycloak SSO, Argo CD
+    GitOps, Kyverno (PSS Restricted), Velero, Trivy Operator, a 60-minute TTL FinOps Reaper, and centralized observability (Prometheus, Grafana, and Loki), validated locally with k3s and Floci."
+    impact: "Automated Day-0 provisioning with unified governance, waste reduction through strict 60-minute ephemeral environment expiration, and zero-cloud-cost local E2E validation."
+    tags: ["Kubernetes", "OpenTofu", "Terragrunt", "GitOps", "Observability"]
+    repo_url: "https://github.com/lazarovbonifacio/valinor-platform"
 
   - title: "Simple Machine"
     subtitle: "Deterministic Dev Environments via IaC"

@@ -19,7 +19,7 @@ profile:
 tracks:
   platform:
     headline: "Platform Engineer | AWS • Kubernetes (EKS/ECS) • Terraform • GitOps (ArgoCD) • Python & Go"
-    summary: "Platform Engineer with 7+ years of experience across IT Systems & Infrastructure, including nearly 5 years dedicated to Platform Engineering, Kubernetes (EKS/ECS), and AWS Cloud Infrastructure. Proven track record operating high-scale environments (up to 200k concurrent users and 120 apps), multi-account AWS architectures (Organizations, Control Tower, Transit Gateway), automation with Terraform, Python, and Ansible, and FinOps optimization (40% EC2 cost reduction via Karpenter/Spot and slashing deployment lead time from 2 days to under 30 minutes with ArgoCD and Helm). In open-source projects, builds Go platform CLIs and Internal Developer Platforms (IDPs) using Backstage, Terragrunt, and OpenTofu."
+    summary: "Platform Engineer with 7+ years of experience across IT Systems & Infrastructure, including nearly 5 years dedicated to Platform Engineering, Kubernetes (EKS/ECS), and AWS Cloud Infrastructure. Proven track record operating high-scale environments (up to 200k concurrent users and 120 apps), multi-account AWS architectures (Organizations, Control Tower, Transit Gateway), automation with Terraform, Python, and Ansible, and FinOps optimization (40% EC2 cost reduction via Karpenter/Spot and slashing deployment lead time from 2 days to under 30 minutes with ArgoCD and Helm). In open-source projects, builds Go platform CLIs and Internal Developer Platforms (IDPs) using Go, Terragrunt, and OpenTofu."
   sre:
     headline: "Site Reliability Engineer (SRE) | Kubernetes (EKS) • AWS • Observability (Prometheus, Grafana, OTel, Loki) • Terraform • Python"
     summary: "Site Reliability Engineer (SRE) with 7+ years of experience in IT Systems & Infrastructure, including nearly 5 years dedicated to SRE, Platform Engineering, Kubernetes (EKS), and AWS. Proven track record in capacity planning, observability (Prometheus, Grafana, Loki, OpenTelemetry, ELK, Zabbix), incident response, Disaster Recovery (DR/restore) testing, and leading blameless postmortems — cutting MTTR by 35% at Kuberlink, sustaining 99.95% availability, and reducing EC2 compute spend by 40% (~$8k/month) via Karpenter and Spot fleets at Akross. Hands-on expertise in eliminating operational toil with Python (Boto3), Bash, Ansible, Terraform, and GitOps (ArgoCD), alongside open-source CLI tooling in Go."
@@ -122,14 +122,14 @@ projects:
     text: "**Automated** continuous integration environments, test infrastructure, and R&D software delivery as DevOps Engineer, **earning a re-invitation to the 2025 cohort following strong technical performance in 2019**, using **GitLab CI, Linux, Docker, and Git**."
   - name: "Enterprise AWS Blueprint"
     url: "https://github.com/lazarovbonifacio/enterprise-aws-blueprint"
-    subtitle: "Modular Multi-Account AWS Architecture (Terraform/Terragrunt), EKS, Karpenter, KEDA & Security Guardrails"
+    subtitle: "Multi-Account AWS Landing Zone, EKS, Organizations & SCPs (OpenTofu/Terragrunt)"
     tracks: ["all"]
-    text: "**Architected** an open-source, production-grade multi-account AWS landing zone, **reducing simulated idle compute capacity by up to 40%**, using **AWS (Organizations, EKS, EC2, VPC, IAM, S3, RDS), modular Terraform/Terragrunt DRY patterns, Karpenter, and KEDA**."
+    text: "**Architected** an open-source, DRY 6-account AWS Landing Zone blueprint with hub-and-spoke networking and EKS Managed Node Groups, **eliminating multi-account IaC boilerplate, enforcing CIS/IMDSv2/SCP guardrails by default, and supporting full local simulation in ~5 minutes**, using **OpenTofu, Terragrunt, AWS (Organizations, SCPs, EKS, Transit Gateway, RAM, KMS), Ansible, Trivy, and Floci**."
   - name: "Valinor Multi-Cloud Platform"
-    url: "https://github.com/lazarovbonifacio/valinor-infra"
-    subtitle: "Multi-Cloud Internal Developer Platform (IDP) with ArgoCD, Backstage, Keycloak SSO, OCI & OpenTofu"
+    url: "https://github.com/lazarovbonifacio/valinor-platform"
+    subtitle: "Multi-Cloud Landing Zone & Internal Developer Platform (IDP) with Valinor Portal (Go), Argo CD, Keycloak & OpenTofu"
     tracks: ["platform", "sre"]
-    text: "**Built** a centralized Platform Hub and Day-0 multi-cloud (AWS/OCI) landing zone using structured agentic workflows, **accelerating new microservice onboarding and scaffolding by 80% in lab benchmarks**, using **OpenTofu, Terragrunt, ArgoCD, Backstage IDP, Keycloak SSO, and OCI**."
+    text: "**Architected** multi-cloud landing zones (AWS, GCP, Azure, and OCI) integrated into a Hub-and-Spoke Kubernetes Platform Hub running the Valinor Portal (Go), **automating Day-0 provisioning with unified governance, cutting waste via strict 60-minute ephemeral environment expiration, and enabling zero-cloud-cost local E2E validation**, using **OpenTofu, DRY Terragrunt, Kubernetes, Go, Argo CD, Keycloak, Kyverno, Velero, Trivy, Prometheus, Grafana, Loki, k3s, and Floci**."
 
 education:
   - degree: "Postgraduate Specialization in Cybersecurity"

@@ -25,11 +25,12 @@ projects:
 
   - title: "Valinor Multi-Cloud Platform"
     subtitle: "Landing Zone Multi-Cloud & Internal Developer Platform (IDP)"
-    summary: "Proliferação multi-cloud, governança fragmentada entre provedores e alta carga cognitiva para desenvolvedores no Day-0."
-    architecture: "Landing zones Day-0 multi-cloud (AWS/OCI) com OpenTofu e Terragrunt construídas via fluxos agênticos estruturados, integradas a um Platform Hub centralizado executando Backstage IDP, Keycloak SSO, ArgoCD GitOps e observabilidade centralizada."
-    impact: "Provisionamento Day-0 100% automatizado e onboarding/scaffolding de novos microsserviços 80% mais rápido em ambiente de laboratório."
-    tags: ["Kubernetes", "Terraform", "CI/CD", "Observability"]
-    repo_url: "https://github.com/lazarovbonifacio/valinor-infra"
+    summary: "Proliferação multi-cloud, governança fragmentada entre provedores, ausência de controle FinOps em ambientes efêmeros e alta carga cognitiva para desenvolvedores no Day-0."
+    architecture: "Landing zones multi-cloud (AWS, GCP, Azure e OCI) com OpenTofu e Terragrunt DRY, integradas a um Platform Hub Hub-and-Spoke em Kubernetes executando Portal Valinor (Go), Keycloak SSO, Argo CD GitOps,
+    Kyverno (PSS Restricted), Velero, Trivy Operator, FinOps Reaper (TTL de 60 min) e observabilidade centralizada (Prometheus, Grafana e Loki), com validação local via k3s e Floci."
+    impact: "Provisionamento Day-0 automatizado com governança unificada, redução de desperdício via expiração automática de ambientes efêmeros em 60 minutos e testes E2E locais sem custo em nuvem."
+    tags: ["Kubernetes", "OpenTofu", "Terragrunt", "GitOps", "Observability"]
+    repo_url: "https://github.com/lazarovbonifacio/valinor-platform"
 
   - title: "Simple Machine"
     subtitle: "Ambientes Determinísticos de Desenvolvimento via IaC"
